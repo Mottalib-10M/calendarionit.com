@@ -81,10 +81,15 @@ export default function CalendarioCalc({ lang: l, methodHref, tipo = 'pn', iva =
         </div>
       </div>
       {cd && (
-        <div className="grid grid-cols-2 gap-x-4">
-          <SelectField id="cal-regimen" label={T(l, `Régimen ICA en ${cd.nombre.es}`, `ICA regime in ${cd.nombre.en}`)} value={o.regimenIca || cd.regimenes[0].id} onChange={set('regimenIca')}
-            options={cd.regimenes.map((r) => ({ value: r.id, label: r.nombre[l] }))} />
-          {cd.retencion && <div className="grid grid-rows-subgrid row-span-3 content-start gap-y-0">
+        // Boutons radio et non liste : les noms de régime (jusqu'à 46 caractères) étaient coupés une fois choisis dans une liste fermée.
+        <div className="space-y-3">
+          <fieldset>
+            <legend className="mb-1 block text-sm font-medium text-navy-700">{T(l, `Régimen ICA en ${cd.nombre.es}`, `ICA regime in ${cd.nombre.en}`)}</legend>
+            <div className="grid gap-x-4 gap-y-2 sm:grid-cols-2">{cd.regimenes.map((r) => (
+              <label key={r.id} className="flex min-h-12 items-center gap-3 rounded-lg border border-navy-300 bg-white px-3 py-2 text-sm text-navy-800"><input type="radio" name="cal-regimen" className="h-5 w-5 shrink-0 border-navy-300 text-accent-700" checked={(o.regimenIca || cd.regimenes[0].id) === r.id} onChange={() => set('regimenIca')(r.id)} />{r.nombre[l]}</label>
+            ))}</div>
+          </fieldset>
+          {cd.retencion && <div className="sm:w-1/2 sm:pr-2">
             <span className="mb-1 block text-sm font-medium text-navy-700">ReteICA</span>
             <label className="flex h-12 items-center gap-3 rounded-lg border border-navy-300 bg-white px-3 text-sm text-navy-800"><input type="checkbox" className={chk} checked={!!o.reteica} onChange={(e) => set('reteica')(e.target.checked)} />{T(l, 'Agente de retención de ICA', 'ICA withholding agent')}</label>
           </div>}
@@ -128,11 +133,13 @@ export default function CalendarioCalc({ lang: l, methodHref, tipo = 'pn', iva =
   const after = base ? (
     <div className="mt-6">
       <div className="mb-2 flex flex-wrap items-center gap-2 text-sm">
-        <span className="font-medium text-navy-800">{T(l, `Las ${lista.length} fechas de su NIT`, `All ${lista.length} dates for your NIT`)}</span>
-        <span className="relative inline-block max-w-full"><select id="cal-filtro" aria-label={T(l, 'Filtrar por obligación', 'Filter by obligation')} value={solo} onChange={(e) => setSolo(e.target.value)} className="h-9 max-w-full appearance-none truncate rounded-lg border border-navy-300 bg-white pl-2 pr-9 text-base sm:text-sm text-navy-900">
-          <option value="">{T(l, 'Todas', 'All')}</option>
-          {obligacionesPresentes.map((k) => <option key={k} value={k}>{k === 'renta' ? T(l, 'Renta', 'Income tax') : k === 'ica' ? T(l, 'ICA y ReteICA', 'ICA and ICA withholding') : obligacion(k, l)}</option>)}
-        </select><svg className="pointer-events-none absolute right-2.5 top-1/2 h-4 w-4 -translate-y-1/2 text-navy-500" viewBox="0 0 20 20" fill="none" stroke="currentColor" strokeWidth="1.8" aria-hidden="true"><path d="M5 7.5l5 5 5-5" strokeLinecap="round" strokeLinejoin="round" /></svg></span>
+        <span className="font-medium text-navy-800">{lista.length === 1 ? T(l, 'La única fecha de su NIT', 'The only date for your NIT') : T(l, `Las ${lista.length} fechas de su NIT`, `All ${lista.length} dates for your NIT`)}</span>
+        {/* Filtre en pastilles et non en liste : les noms d'obligation (jusqu'à 41 caractères) étaient coupés une fois choisis. */}
+        <div role="radiogroup" aria-label={T(l, 'Filtrar por obligación', 'Filter by obligation')} className="flex flex-wrap gap-1.5">
+          {[{ k: '', t: T(l, 'Todas', 'All') }, ...obligacionesPresentes.map((k) => ({ k, t: k === 'renta' ? T(l, 'Renta', 'Income tax') : k === 'ica' ? T(l, 'ICA y ReteICA', 'ICA and ICA withholding') : obligacion(k, l) }))].map(({ k, t }) => (
+            <label key={k || 'todas'} className="cursor-pointer"><input type="radio" name="cal-filtro" className="peer sr-only" checked={solo === k} onChange={() => setSolo(k)} /><span className="block rounded-full border border-navy-300 bg-white px-3 py-1 text-sm text-navy-800 hover:bg-navy-50 peer-checked:border-accent-700 peer-checked:bg-accent-700 peer-checked:text-white peer-focus-visible:ring-2 peer-focus-visible:ring-accent-500">{t}</span></label>
+          ))}
+        </div>
       </div>
       <div className="overflow-x-auto"><table className="journal w-full text-sm">
         <thead><tr><th scope="col" className="px-3 py-2 text-left">{T(l, 'Fecha límite', 'Deadline')}</th><th scope="col" className="px-3 py-2 text-left">{T(l, 'Obligación', 'Obligation')}</th><th scope="col" className="px-3 py-2 text-left">{T(l, 'Período', 'Period')}</th></tr></thead>

@@ -8,7 +8,7 @@ export default defineSitio({
     h1: 'Quiénes somos',
     body: (h) => `
 <p>Calendario NIT lo publica Radif Partners, una empresa editora de calculadoras y guías prácticas. La web responde a la pregunta que se hace cada contador, cada empresario y cada persona que declara renta en Colombia: con mi NIT, ¿cuándo vence lo mío? El documento oficial existe, pero es un PDF con decenas de tablas que hay que recorrer a mano, y el impuesto municipal está en otra resolución, en otro portal. Aquí se escriben los dígitos una vez y aparecen todas las fechas en orden.</p>
-<h2>Lo que hacemos mejor que la primera página de Google</h2>
+<h2>Lo que hace este sitio</h2>
 <p>Ordenamos al momento, sin correo ni registro, todas las fechas del año para un NIT: renta, IVA, retención, Régimen Simple, información exógena e ICA de cinco ciudades, con la próxima fecha arriba y un archivo para la agenda. Cada página cita el decreto o la resolución de donde sale cada fecha, con la fecha en que la leímos. Las calculadoras de nómina usan una sola tabla de valores de 2026, la misma en todas las páginas.</p>
 <h2>Financiación e independencia</h2>
 <p>La web no vende software contable, no cobra comisiones, no enlaza a proveedores y no recoge datos de contacto. No es una web oficial ni tiene relación con la DIAN, el Ministerio del Trabajo ni ninguna alcaldía, y no usa sus logotipos.</p>

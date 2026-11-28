@@ -18,15 +18,15 @@ export default function TopesCalc({ lang: l, methodHref }: { lang: L; methodHref
   };
   const form = (
     <>
-      <div className="grid grid-cols-2 gap-x-4">
+      <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
         <NumberField id="top-pat" label={T(l, 'Patrimonio bruto al 31-12-2025', 'Gross assets at 31-12-2025')} value={v.pat} onChange={set('pat')} unit="COP" max={100000000000} lang={l} />
         <NumberField id="top-ing" label={T(l, 'Ingresos brutos de 2025', 'Gross income in 2025')} value={v.ing} onChange={set('ing')} unit="COP" max={100000000000} lang={l} />
       </div>
-      <div className="grid grid-cols-2 gap-x-4">
+      <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
         <NumberField id="top-tc" label={T(l, 'Consumos con tarjeta de crédito', 'Credit-card spending')} value={v.tc} onChange={set('tc')} unit="COP" max={100000000000} lang={l} />
         <NumberField id="top-com" label={T(l, 'Compras y consumos totales', 'Total purchases')} value={v.com} onChange={set('com')} unit="COP" max={100000000000} lang={l} />
       </div>
-      <div className="grid grid-cols-2 gap-x-4">
+      <div className="grid grid-cols-1 gap-x-4 sm:grid-cols-2">
         <NumberField id="top-con" label={T(l, 'Consignaciones, depósitos, inversiones', 'Deposits and investments')} value={v.con} onChange={set('con')} unit="COP" max={100000000000} lang={l} />
         <Botones id="top-iva" label={T(l, '¿Responsable de IVA?', 'VAT-registered?')} value={v.iva} onChange={set('iva')} options={[{ value: 0, label: T(l, 'No', 'No') }, { value: 1, label: T(l, 'Sí', 'Yes') }]} />
       </div>

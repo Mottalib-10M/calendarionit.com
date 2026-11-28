@@ -38,6 +38,8 @@ h1, h2, h3, h4 { hyphens: auto; overflow-wrap: break-word; }
   main :not(.overflow-x-auto) > table { display: block; }
   .tableau-defile { box-shadow: inset -14px 0 12px -12px rgb(0 0 0 / .3); }
   .tableau-defile.fin { box-shadow: none; }
+  /* Indice écrit au-dessus d'un tableau qui déborde (posé par le script de BaseLayout, dans la langue de la page) */
+  [data-indice-defilement]::before { content: attr(data-indice-defilement); display: block; position: sticky; left: 0; width: max-content; margin-bottom: .25rem; font-size: .8rem; color: #475569; }
 }
 
 /* Aide d'un champ (RECETTE §10.3) : dans une rangée à deux champs, si le voisin de droite n'a pas
@@ -82,18 +84,27 @@ header nav[aria-label] { background:#003893 !important; border-bottom:5px solid 
 header nav[aria-label] > div > a, header nav[aria-label] > div > a span, header nav[aria-label] .nav-dropdown-trigger, #mobile-menu-toggle, header nav[aria-label] a:not(#mobile-menu a):not(.nav-dropdown-panel a), header nav[aria-label] button:not(#mobile-menu button) { color:#fff !important; }
 header nav[aria-label] a[class*="border"]:not(#mobile-menu a) { border-color:rgba(255,255,255,.75) !important; }
 header nav[aria-label] img { background:#fff; border-radius:8px; padding:2px; }
+/* Survol et menu ouvert : voile clair sur le bleu (le hover:bg-navy-50 de Tailwind mettait le texte blanc sur blanc). */
+header nav[aria-label] :is(a,button):not(#mobile-menu *):not(.nav-dropdown-panel *):hover { background:rgba(255,255,255,.16) !important; }
 header nav[aria-label] .nav-dropdown-panel, #mobile-menu { background:#fff !important; }
 header nav[aria-label] .nav-dropdown-panel a, #mobile-menu a, #mobile-menu button, #mobile-menu span { color:#0F172A !important; }
 /* Bandeau héros pleine largeur dans la couleur forte */
-main header:has(> h1) { background:#003893 !important; box-shadow:0 0 0 100vmax #003893; clip-path:inset(-3rem -100vmax 0 -100vmax); margin-bottom:0 !important; padding-top:.25rem !important; padding-bottom:.5rem !important; border:0 !important; }
+main header:has(> h1) { background-color:transparent !important; border-image:linear-gradient(#003893 0 0) fill 0 / 0 / 4rem 100vmax 0; border-style:solid !important; border-width:0 !important; margin-bottom:0 !important; padding-top:.25rem !important; padding-bottom:.5rem !important; }
 main header:has(> h1) h1, main header:has(> h1) h1 *, main header:has(> h1) p, main header:has(> h1) li, main header:has(> h1) label, main header:has(> h1) small, main header:has(> h1) strong, main header:has(> h1) span:not([class*="bg-"]) { color:#fff !important; }
 main header:has(> h1) h1 { letter-spacing:-0.02em; }
+/* Bandeau d'un seul tenant (2026-11-29, check-rendu « couture ») : peint en border-image sans ombre ni clip-path ; chaque bloc
+   chevauche son voisin (le titre vers le bas, le simulateur vers le haut ; le chapeau .clamp est positionné, donc peint au-dessus),
+   donc aucun trait entre le titre, le chapeau et le simulateur. */
+main header:has(> h1):has(~ [data-outil]) { border-image-outset:4rem 100vmax 2rem; }
+/* Fil d'Ariane sur le haut du bandeau (il était gris foncé, posé sous l'ombre du titre) : même aplat, texte blanc. */
+#main-content:has(header > h1) > div:first-child:has(> nav) { border-image:linear-gradient(#003893 0 0) fill 0 / 0 / 4rem 100vmax 2rem; border-style:solid; border-width:0; }
+#main-content:has(header > h1) > div:first-child:has(> nav) :is(a,span,li,p,time) { color:#fff !important; }
 main header:has(> h1) a { color:#fff !important; text-decoration:underline; text-decoration-color:#FCD116; text-decoration-thickness:2px; }
 main header:has(> h1) [class*="bg-"] { color:#0F172A !important; }
-main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) { background:#003893 !important; box-shadow:0 0 0 100vmax #003893; clip-path:inset(0 -100vmax); margin-top:0 !important; margin-bottom:0 !important; padding-top:.75rem; padding-bottom:.75rem; }
+main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) { background-color:transparent !important; border-image:linear-gradient(#003893 0 0) fill 0 / 0 / 0 100vmax 0; border-style:solid !important; border-width:0 !important; margin-top:0 !important; margin-bottom:0 !important; padding-top:.75rem; padding-bottom:.75rem; }
 main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]), main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) *:not(main [class*="bg-"] *):not([class*="bg-"]):not(input):not(select):not(textarea):not(option) { color:#fff !important; }
 main header:has(> h1) ~ :not([data-outil]):has(~ [data-outil]) a { text-decoration:underline; text-decoration-color:#FCD116; }
-main [data-outil] { background:#003893 !important; box-shadow:0 0 0 100vmax #003893; clip-path:inset(0 -100vmax); padding-bottom:2.25rem !important; margin-bottom:2.25rem !important; border:0 !important; }
+main [data-outil] { background-color:transparent !important; border-image:linear-gradient(#003893 0 0) fill 0 / 0 / 1rem 100vmax 0; border-style:solid !important; border-width:0 !important; padding-bottom:2.25rem !important; margin-bottom:2.25rem !important; }
 main [data-outil] [data-chrome]:not([data-chrome] [data-chrome]), main [data-outil][data-chrome] > * { background:#fff !important; border:0 !important; border-top:6px solid #FCD116 !important; border-radius:14px !important; }
 main [data-outil][data-chrome] { padding:0 !important; }
 main [data-outil][data-chrome] > * { padding:1rem; }

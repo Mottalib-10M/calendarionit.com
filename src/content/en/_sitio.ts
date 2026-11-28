@@ -8,7 +8,7 @@ export default defineSitio({
     h1: 'About us',
     body: (h) => `
 <p>Colombia Tax Dates & Payroll is published by Radif Partners, a publisher of calculators and practical guides. The site answers the question every accountant, business owner and income tax filer in Colombia asks: with my NIT, when is my next deadline? The official answer exists, but it is a PDF with dozens of tables to scan by hand, and the municipal tax sits in another resolution on another website. Here you type your digits once and every date appears in order.</p>
-<h2>What we do better than the first Google result</h2>
+<h2>What this site does</h2>
 <p>We instantly sort every date of the year for a NIT, with no email or sign-up: income tax, VAT, withholding, the Simple Tax Regime, third-party information and ICA for five cities, with the next deadline on top and a file for your calendar. Every page quotes the decree or resolution behind each date and the day we read it. The payroll calculators all share one table of 2026 figures.</p>
 <h2>Funding and independence</h2>
 <p>The site does not sell accounting software, takes no commissions, links to no vendors and collects no contact details. It is not an official website, has no link with DIAN, the Ministry of Labour or any city hall, and uses none of their logos.</p>
