@@ -60,7 +60,7 @@ export default function CalendarioCalc({ lang: l, methodHref, tipo = 'pn', iva =
 
   const form = (
     <>
-      <div className="grid grid-cols-2 gap-x-4">
+      <div className="grid grid-cols-1 gap-x-4 gap-y-3 sm:grid-cols-2 sm:gap-y-0">
         <div className="grid grid-rows-subgrid row-span-3 content-start gap-y-0">
           <label htmlFor="cal-nit" className="mb-1 block text-sm font-medium text-navy-700">{T(l, 'NIT o cédula (últimos dígitos)', 'NIT or ID number (last digits)')}</label>
           <input id="cal-nit" type="text" inputMode="numeric" autoComplete="off" value={o.nit} onChange={(e) => set('nit')(e.target.value.replace(/[^\d.\-\s]/g, '').slice(0, 15))}
