@@ -1,11 +1,10 @@
 {
- "revisado": "2026-12-04",
+ "revisado": "2026-12-05",
  "fuentes": {
   "dian_calendario_2027": {
    "url": "https://www.dian.gov.co/Calendarios/Calendario_Tributario_2027.pdf",
-   "estado": "error",
-   "detalle": "fetch failed",
-   "desde": "2026-12-04"
+   "estado": 404,
+   "desde": "2026-12-05"
   },
   "dian_calendario_2026": {
    "url": "https://www.dian.gov.co/Calendarios/Calendario_Tributario_2026.pdf",
