@@ -16,7 +16,9 @@
  *     intégré le 17 avril et le 13 juillet 2026).
  *
  * Écrit : src/data/vigilancia.cache.json (état de chaque source, date du contrôle).
- * Usage : node scripts/update-data.mjs [--strict]  (--strict : code de sortie 2 si quelque chose a changé)
+ * Usage : node scripts/update-data.mjs [--strict]  (--strict : code de sortie 2 si quelque chose a changé,
+ *   3 si une source qui doit répondre — calendrier DIAN de l'année, pages ICA — ne répond plus depuis plus de 7 jours :
+ *   la veille est alors aveugle sur cette source, il faut la relire à la main, par ex. avec lire-source.py).
  * Lancé chaque jour par .github/workflows/deploy.yml. Mise à jour annuelle du calendrier 2027 :
  * voir CONTRIBUTING-CONTENU.md, section « Calendrier de l'année suivante ».
  */
@@ -61,7 +63,13 @@ for (const [k, f] of Object.entries(fuentes)) {
   console.log(`${k.padEnd(28)} ${String(r.estado).padEnd(6)} ${r.huella ?? r.detalle ?? ''}`);
 }
 writeFileSync(FILE, JSON.stringify(out, null, 1) + '\n');
+// Fuentes que deben responder (no las del año siguiente, que dan 404 hasta su publicación).
+const DIAS_CIEGA = 7;
+const ciegas = Object.entries(out.fuentes).filter(([k, f]) => (k === `dian_calendario_${anio}` || k.startsWith('ica_'))
+  && f.estado !== 200 && (Date.parse(hoy) - Date.parse(f.desde)) / 864e5 > DIAS_CIEGA);
+for (const [k, f] of ciegas) console.log(`::warning::Vigilancia ciega: ${k} responde ${f.estado} desde ${f.desde} (${f.url}). Revisar la fuente a mano.`);
 if (cambios.length) {
   console.log('\nA revisar a mano (no se publica nada sin leer la norma):\n- ' + cambios.join('\n- '));
   if (process.argv.includes('--strict')) process.exit(2);
 }
+if (ciegas.length && process.argv.includes('--strict')) process.exit(3);

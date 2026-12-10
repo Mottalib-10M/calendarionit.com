@@ -116,7 +116,7 @@ export default function CalendarioCalc({ lang: l, methodHref, tipo = 'pn', iva =
         <p className="text-sm font-medium text-navy-700">{T(l, 'Su próximo vencimiento', 'Your next due date')}</p>
         <p className="mt-1 text-3xl font-bold text-navy-900">{fechaLarga(prox.fecha, l)}</p>
         <p className="mt-1 text-navy-800">{tit(prox)}</p>
-        <p className="mt-1 text-sm text-navy-600">{dias === 0 ? T(l, 'Vence hoy.', 'Due today.') : T(l, `Faltan ${dias} días.`, `${dias} days to go.`)}</p>
+        <p className="mt-1 text-sm text-navy-600">{dias === 0 ? T(l, 'Vence hoy.', 'Due today.') : dias === 1 ? T(l, 'Falta 1 día.', '1 day to go.') : T(l, `Faltan ${dias} días.`, `${dias} days to go.`)}</p>
       </>)}
       {base && !prox && <p className="text-navy-800">{T(l, 'Las fechas publicadas para este NIT ya pasaron. El calendario 2027 está por publicarse.', 'All published dates for this NIT have passed. The 2027 calendar is yet to be published.')}</p>}
       {base && (<table className="mt-4 w-full text-sm"><tbody className="divide-y divide-navy-200">

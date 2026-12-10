@@ -46,9 +46,9 @@ export default function RecargosCalc({ lang: l, methodHref }: { lang: L; methodH
   );
   const rows = [
     { label: T(l, 'Valor de la hora ordinaria', 'Ordinary hourly rate'), value: cop(r.hora, l) },
-    { label: T(l, `Recargo nocturno (35 %) × ${nr(v.n, l)} h`, `Night premium (35 %) × ${nr(v.n, l)} h`), value: cop(r.nocturnas, l) },
-    { label: T(l, `Extras diurnas (125 %) × ${nr(v.ed, l)} h`, `Day overtime (125 %) × ${nr(v.ed, l)} h`), value: cop(r.extraDiurna, l) },
-    { label: T(l, `Extras nocturnas (175 %) × ${nr(v.en, l)} h`, `Night overtime (175 %) × ${nr(v.en, l)} h`), value: cop(r.extraNocturna, l) },
+    { label: T(l, `Recargo nocturno (35 %) × ${nr(v.n, l)} h`, `Night premium (35%) × ${nr(v.n, l)} h`), value: cop(r.nocturnas, l) },
+    { label: T(l, `Extras diurnas (125 %) × ${nr(v.ed, l)} h`, `Day overtime (125%) × ${nr(v.ed, l)} h`), value: cop(r.extraDiurna, l) },
+    { label: T(l, `Extras nocturnas (175 %) × ${nr(v.en, l)} h`, `Night overtime (175%) × ${nr(v.en, l)} h`), value: cop(r.extraNocturna, l) },
     { label: T(l, `Domingo o festivo (${pct(1 + r.pctDominical, l)}) × ${nr(v.df, l)} h`, `Sunday or holiday (${pct(1 + r.pctDominical, l)}) × ${nr(v.df, l)} h`), value: cop(r.dominical, l) },
   ];
   const result = (

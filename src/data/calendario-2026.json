@@ -4,7 +4,7 @@
  "ajuste": "La DIAN ajustó su calendario 2026 por el día cívico del 17 de abril de 2026 (Decreto 500 de 2024) y por el festivo del lunes 13 de julio de 2026 (Ley 2578 del 1 de junio de 2026, art. 6, Día de Nuestra Señora del Rosario de Chiquinquirá): las fechas de este archivo ya incluyen ambos ajustes",
  "fuente_url": "https://www.dian.gov.co/Calendarios/Calendario_Tributario_2026.pdf",
  "fuente_pagina": "https://www.dian.gov.co/Paginas/CalendarioTributario.aspx",
- "retrieved_at": "2026-10-21",
+ "retrieved_at": "2026-12-10",
  "obligaciones": {
   "renta_gc": [
    {
@@ -747,6 +747,6 @@
     "norma": "Resolución DIAN 000227 de 2025"
    }
   ],
-  "retrieved_at": "2026-10-21"
+  "retrieved_at": "2026-12-10"
  }
 }

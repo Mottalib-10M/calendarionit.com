@@ -10,7 +10,8 @@ export const CURRENCY = 'COP';
 export const YEAR = 2026;
 /** Année de création du site — signal d'ancienneté (RECETTE §8.0). */
 export const SITE_FOUNDED = '2026';
-export const LAST_UPDATED = '2026-10-21';
+/** Date du dernier vrai changement du contenu, tirée de git par scripts/date-maj.mjs (MASTERFACTORY IV.8.2). */
+export { date as LAST_UPDATED } from './date-maj.json';
 export const AUTHOR_NAME = 'Radif Partners';
 export const AUTHOR_ROLE: Record<string, string> = {"es": "Editor de calendarios tributarios por NIT y calculadoras de nómina para Colombia", "en": "Publisher of NIT-based tax calendars and payroll calculators for Colombia"};
 export const AUTHOR_DESC: Record<string, string> = {"es": "Radif Partners arma esta web a partir de los textos que rigen en Colombia: el Decreto 2229 de 2023 y el calendario que la DIAN publica cada año para los vencimientos, el Código Sustantivo del Trabajo y los decretos de salario mínimo para la nómina. Usted escribe los últimos dígitos de su NIT y la página ordena sus fechas; nada de lo que digita sale de su navegador.", "en": "Radif Partners builds this site from the rules in force in Colombia: Decree 2229 of 2023 and the yearly DIAN calendar for tax due dates, the Labour Code and the minimum wage decrees for payroll. You type the last digits of your NIT and the page sorts your dates; nothing you enter leaves your browser."};

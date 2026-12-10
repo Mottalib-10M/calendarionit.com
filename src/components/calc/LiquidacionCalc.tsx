@@ -57,7 +57,7 @@ export default function LiquidacionCalc({ lang: l, methodHref }: { lang: L; meth
   );
   const rows = r ? [
     { label: T(l, `Cesantías (${nr(r.diasAnio, l)} días del año)`, `Severance (${nr(r.diasAnio, l)} days this year)`), value: cop(r.cesantias, l) },
-    { label: T(l, 'Intereses sobre cesantías (12 % anual)', 'Interest on severance (12 % a year)'), value: cop(r.intereses, l) },
+    { label: T(l, 'Intereses sobre cesantías (12 % anual)', 'Interest on severance (12% a year)'), value: cop(r.intereses, l) },
     { label: T(l, `Prima de servicios (${nr(r.diasSemestre, l)} días del semestre)`, `Service bonus (${nr(r.diasSemestre, l)} days this half-year)`), value: cop(r.prima, l) },
     { label: T(l, `Vacaciones pendientes (${nr(r.vacDias, l, 2)} días)`, `Unused holidays (${nr(r.vacDias, l, 2)} days)`), value: cop(r.vacaciones, l) },
     ...(despido === 1 ? [{ label: T(l, `Indemnización art. 64 (${nr(r.indemDias, l, 2)} días)`, `Art. 64 compensation (${nr(r.indemDias, l, 2)} days)`), value: cop(r.indemnizacion, l) }] : []),

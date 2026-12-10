@@ -1,0 +1,13 @@
+[
+  {"page": "/es/salario-minimo/", "chiffre": "Salario mínimo y auxilio de transporte 2027", "source": "Decreto del Gobierno (Ley 278 de 1996, art. 8), normograma Cancillería / Mintrabajo ; concertación hasta el 15-12, decreto a más tardar el 30-12", "relireLe": "2026-12-16"},
+  {"page": "/en/minimum-wage/", "chiffre": "Minimum wage and transport allowance 2027", "source": "Decreto del Gobierno (Ley 278 de 1996, art. 8), normograma Cancillería / Mintrabajo", "relireLe": "2026-12-16"},
+  {"page": "/es/calendario-proximo-ano/", "chiffre": "UVT 2027 y salario mínimo 2027", "source": "Resolución DIAN definitiva (proyecto del 25-11-2026, comentarios hasta el 4-12), normograma.dian.gov.co", "relireLe": "2026-12-15"},
+  {"page": "/en/next-year-calendar-colombia/", "chiffre": "UVT 2027 and minimum wage 2027", "source": "Resolución DIAN definitiva (proyecto del 25-11-2026), normograma.dian.gov.co", "relireLe": "2026-12-15"},
+  {"page": "/es/", "chiffre": "Calendario tributario DIAN 2027", "source": "https://www.dian.gov.co/Calendarios/Calendario_Tributario_2027.pdf", "relireLe": "2026-12-29"},
+  {"page": "/en/", "chiffre": "DIAN tax calendar 2027", "source": "https://www.dian.gov.co/Calendarios/Calendario_Tributario_2027.pdf", "relireLe": "2026-12-29"},
+  {"page": "/es/ica-bogota/", "chiffre": "Resolución SDH plazos 2027 (ICA Bogotá)", "source": "https://www.haciendabogota.gov.co/es/calendario-tributario", "relireLe": "2026-12-20"},
+  {"page": "/es/ica-medellin/", "chiffre": "Resolución calendario tributario 2027 (ICA Medellín)", "source": "medellin.gov.co, Secretaría de Hacienda", "relireLe": "2026-12-20"},
+  {"page": "/es/ica-cali/", "chiffre": "Resolución calendario tributario 2027 (ICA Cali)", "source": "https://www.cali.gov.co/hacienda/publicaciones/50130/calendario-tributario/", "relireLe": "2026-12-20"},
+  {"page": "/es/ica-barranquilla/", "chiffre": "Calendario tributario 2027 (ICA Barranquilla)", "source": "https://barranquilla.gov.co/hacienda/calendario-tributario", "relireLe": "2026-12-20"},
+  {"page": "/es/ica-bucaramanga/", "chiffre": "Resolución calendario tributario 2027 (ICA Bucaramanga)", "source": "bucaramanga.gov.co, Secretaría de Hacienda", "relireLe": "2026-12-20"}
+]

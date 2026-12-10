@@ -18,8 +18,8 @@ export default function MinimoCalc({ lang: l, methodHref }: { lang: L; methodHre
   const rows = [
     { label: T(l, 'Salario', 'Salary'), value: cop(n.salario, l) },
     { label: T(l, 'Auxilio de transporte', 'Transport allowance'), value: n.auxilio ? cop(n.auxilio, l) : T(l, 'No aplica (más de 2 mínimos)', 'Not due (above 2 minimum wages)') },
-    { label: T(l, 'Salud (4 %)', 'Health (4 %)'), value: `− ${cop(n.salud, l)}` },
-    { label: T(l, 'Pensión (4 %)', 'Pension (4 %)'), value: `− ${cop(n.pension, l)}` },
+    { label: T(l, 'Salud (4 %)', 'Health (4%)'), value: `− ${cop(n.salud, l)}` },
+    { label: T(l, 'Pensión (4 %)', 'Pension (4%)'), value: `− ${cop(n.pension, l)}` },
     ...(n.fsp > 0 ? [{ label: T(l, 'Fondo de Solidaridad Pensional', 'Pension solidarity fund'), value: `− ${cop(n.fsp, l)}` }] : []),
   ];
   const result = (

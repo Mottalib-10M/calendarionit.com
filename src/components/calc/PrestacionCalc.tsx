@@ -33,7 +33,7 @@ export default function PrestacionCalc({ lang: l, methodHref, tipo }: { lang: L;
   if (tipo === 'cesantias') {
     const c = cesantias(base, dias), i = interesesCesantias(c, dias);
     head = T(l, 'Cesantías del período', 'Severance for the period'); value = c;
-    rows = [{ label: T(l, 'Intereses sobre cesantías (12 % anual)', 'Interest on severance (12 % a year)'), value: cop(i, l) }, { label: T(l, 'Cesantías + intereses', 'Severance + interest'), value: cop(c + i, l), strong: true }, { label: T(l, 'Base (salario + auxilio)', 'Base (salary + allowance)'), value: cop(base, l), note: true }];
+    rows = [{ label: T(l, 'Intereses sobre cesantías (12 % anual)', 'Interest on severance (12% a year)'), value: cop(i, l) }, { label: T(l, 'Cesantías + intereses', 'Severance + interest'), value: cop(c + i, l), strong: true }, { label: T(l, 'Base (salario + auxilio)', 'Base (salary + allowance)'), value: cop(base, l), note: true }];
     hyp = T(l, 'Salario fijo durante el período. Intereses proporcionales a los días del período.', 'Fixed salary over the period. Interest prorated to the days in the period.');
   } else if (tipo === 'prima') {
     const p = prima(base, dias);

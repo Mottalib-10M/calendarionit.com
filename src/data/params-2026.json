@@ -1,7 +1,7 @@
 {
  "_lisezmoi": "Paramètres légaux du site (RECETTE-SITE.md §4) : chaque valeur est recopiée de l'acte cité, lu sur la source officielle le jour retrieved_at. Les dates d'échéance vivent dans calendario-2026.json et ica-2026.json.",
  "year": 2026,
- "retrieved_at": "2026-10-21",
+ "retrieved_at": "2026-12-10",
  "valid_from": "2026-01-01",
  "valid_to": "2026-12-31",
  "uvt": {
@@ -295,14 +295,14 @@
    "url": "http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr008.html#206",
    "label": {
     "es": "Estatuto Tributario, art. 206, num. 10, renta exenta del 25 %",
-    "en": "Tax Code, art. 206, item 10, 25 % exempt income"
+    "en": "Tax Code, art. 206, item 10, 25% exempt income"
    }
   },
   "et336": {
    "url": "http://www.secretariasenado.gov.co/senado/basedoc/estatuto_tributario_pr014.html#336",
    "label": {
     "es": "Estatuto Tributario, art. 336, límite del 40 % y 1.340 UVT",
-    "en": "Tax Code, art. 336, 40 % and 1,340 UVT cap"
+    "en": "Tax Code, art. 336, 40% and 1,340 UVT cap"
    }
   },
   "rentaPN": {

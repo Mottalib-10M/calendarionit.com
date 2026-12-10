@@ -10,7 +10,7 @@ export default defineText({
   nav: 'Final settlement',
   card: 'What an employer in Colombia owes when a job ends: severance, interest, bonus, holidays and dismissal pay.',
   title: 'Final settlement 2026 in Colombia: liquidación calculator',
-  description: 'Final settlement 2026 in Colombia: the liquidación with severance, 12 % interest, service bonus, unused holidays and Labour Code art. 64 dismissal pay.',
+  description: 'Final settlement 2026 in Colombia: the liquidación with severance, 12% interest, service bonus, unused holidays and Labour Code art. 64 dismissal pay.',
   h1: 'Final settlement (liquidación) in Colombia',
   intro: 'Enter the salary and the dates, and see each item of the settlement on its own line.',
   resume: (h) => {

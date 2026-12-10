@@ -5,9 +5,9 @@ const TODAY = '2026-10-21';
 export default defineText({
   slug: 'overtime-night-sunday-pay',
   nav: 'Overtime and premiums',
-  card: 'Night, overtime, Sunday and holiday hourly rates under the 42-hour week and the 90 % Sunday premium.',
+  card: 'Night, overtime, Sunday and holiday hourly rates under the 42-hour week and the 90% Sunday premium.',
   title: 'Overtime pay 2026 in Colombia: night, Sunday, holiday',
-  description: 'Overtime pay 2026 in Colombia: night work from 19:00, 90 % Sunday and holiday premium since July, 42-hour week, and an hourly calculator for recargos.',
+  description: 'Overtime pay 2026 in Colombia: night work from 19:00, 90% Sunday and holiday premium since July, 42-hour week, and an hourly calculator for the recargos.',
   h1: 'Overtime, night and Sunday premiums (recargos)',
   intro: 'The labour reform and the shorter working week changed the value of an hour, and of overtime pay, three times in a year.',
   resume: (h) => {

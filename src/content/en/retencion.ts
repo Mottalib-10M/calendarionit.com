@@ -12,7 +12,7 @@ export default defineText({
   nav: 'Salary withholding',
   card: 'How much tax a Colombian employer withholds from your monthly pay in 2026, with the article 383 table.',
   title: 'Salary withholding tax Colombia 2026: article 383 table',
-  description: 'Salary withholding tax in Colombia for 2026: the article 383 table in UVT and pesos, deductions, the 25 % exempt income and the monthly procedure 1 calculation.',
+  description: 'Salary withholding tax in Colombia for 2026: the article 383 table in UVT and pesos, deductions, the 25% exempt income and the monthly procedure 1 calculation.',
   h1: 'Salary withholding tax in Colombia, 2026',
   intro: 'Enter your monthly salary and see the taxable base, what reduces it and the withholding tax your employer applies.',
   resume: (h) => {

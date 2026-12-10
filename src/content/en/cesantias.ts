@@ -14,7 +14,7 @@ export default defineText({
   nav: 'Severance (cesantías)',
   card: 'Severance and its interest for 2026, with the fund deposit deadline and the January interest payment.',
   title: 'Severance pay 2026 in Colombia: cesantías and interest',
-  description: 'Severance pay 2026 in Colombia: one month of salary per year, 12 % interest paid in January and the fund deposit due before February 15 (Law 50 of 1990).',
+  description: 'Severance pay 2026 in Colombia: one month of salary per year, 12% interest paid in January and the fund deposit due before February 15 (Law 50 of 1990).',
   h1: 'Severance (cesantías) and interest on it',
   intro: 'Work out the cesantías for any period, plus the interest that the employer pays separately.',
   resume: (h) => {

@@ -22,11 +22,11 @@ export function formatDecimal(value: number, max = 2, lang?: string): string {
 }
 /** `value` est une fraction (0,05 → « 5,0 % »). */
 export function formatPercent(value: number, decimals = 1, lang?: string): string {
-  return nf({ style: 'percent', minimumFractionDigits: decimals, maximumFractionDigits: decimals }, lang).format(value).replace(/(\d)\s?%/, '$1 %');
+  return nf({ style: 'percent', minimumFractionDigits: decimals, maximumFractionDigits: decimals }, lang).format(value).replace(/(\d)\s?%/, lang === 'en' ? '$1%' : '$1 %');
 }
-/** Taux déjà exprimé en % (3,247 → « 3,247 % »), espace insécable dans toutes les langues. */
+/** Taux déjà exprimé en % (3,247 → « 3,247 % »), espace insécable en espagnol, collé en anglais. */
 export function tasa(x: number, lang?: string, d = 3): string {
-  return `${formatNumber(x, d, lang)} %`;
+  return `${formatNumber(x, d, lang)}${lang === 'en' ? '' : ' '}%`;
 }
 const PTS: Record<string, [string, string]> = { es: ['punto', 'puntos'], en: ['point', 'points'] };
 /** Écart signé en points de pourcentage (« +0,293 puntos »). */

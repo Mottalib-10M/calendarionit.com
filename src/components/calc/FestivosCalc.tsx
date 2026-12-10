@@ -74,7 +74,7 @@ export default function FestivosCalc({ lang: l, methodHref, anio: a0 }: { lang: 
   const result = (
     <div aria-live="polite" data-resultat className="mt-6 rounded-xl border border-accent-200 bg-accent-50/60 p-4 sm:p-5 lg:sticky lg:top-20 lg:mt-0">
       <div className="filete-bandera mb-3" aria-hidden="true" />
-      <p className="text-sm font-medium text-navy-700">{modo === 'sumar' ? T(l, `El plazo de ${n} días hábiles vence el`, `${n} business days end on`) : T(l, 'Días hábiles en el intervalo', 'Business days in the range')}</p>
+      <p className="text-sm font-medium text-navy-700">{modo === 'sumar' ? n === 1 ? T(l, 'El plazo de 1 día hábil vence el', '1 business day ends on') : T(l, `El plazo de ${n} días hábiles vence el`, `${n} business days end on`) : T(l, 'Días hábiles en el intervalo', 'Business days in the range')}</p>
       <p className="tabular-nums mt-1 text-3xl font-bold text-navy-900">{ok ? (modo === 'sumar' ? fechaLarga(resultado, l) : resultado) : '—'}</p>
       {prox && <p className="mt-3 text-navy-800">{T(l, 'Próximo festivo:', 'Next holiday:')} <strong>{fechaLarga(prox.fecha, l)}</strong>, {NOMBRE_FESTIVO[prox.id][l === 'en' ? 1 : 0]}</p>}
       <p className="mt-1 text-sm text-navy-600">{T(l, `${anio}: ${lista.length} festivos, ${lunes} de ellos en lunes.`, `${anio}: ${lista.length} public holidays, ${lunes} of them on a Monday.`)}</p>
