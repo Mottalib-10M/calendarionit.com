@@ -6,7 +6,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import SelectField from '../ui/SelectField';
 import { T, Frame, Botones, type L } from './kit';
-import { readParams, updateURL } from '../../lib/url-state';
+import { readParams, updateURL, lienPartage } from '../../lib/url-state';
 import { vencimientos, proximo, nitBase, ics, CIUDADES, type Tipo, type Opciones } from '../../lib/engine/calendario';
 import { titulo, fechaLarga, obligacion, accion, periodo } from '../../lib/etiquetas';
 import { ciudadNombre, ciudad as ciudadDe } from '../../lib/engine/ica';
@@ -124,7 +124,7 @@ export default function CalendarioCalc({ lang: l, methodHref, tipo = 'pn', iva =
       </tbody></table>)}
       <div className="no-print mt-4 flex flex-wrap gap-2 text-sm">
         <button type="button" onClick={descargar} disabled={!lista.length} className="rounded-lg bg-accent-700 px-3 py-2 font-medium text-white hover:bg-accent-800 disabled:opacity-50">{T(l, 'Agregar a mi calendario (.ics)', 'Add to my calendar (.ics)')}</button>
-        <button type="button" onClick={() => navigator.clipboard?.writeText(window.location.href)} className="rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50">{T(l, 'Enlace para compartir', 'Share link')}</button>
+        <button type="button" onClick={() => navigator.clipboard?.writeText(lienPartage())} className="rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50">{T(l, 'Enlace para compartir', 'Share link')}</button>
       </div>
       {methodHref && <p className="mt-3 text-xs text-navy-600">{T(l, 'Fechas del calendario DIAN 2026 (Decreto 2229 de 2023)', 'Dates from the DIAN 2026 calendar (Decree 2229 of 2023)')}{cd ? T(l, ` y de la ${cd.acto}`, ` and ${cd.nombre.en}: ${cd.acto}`) : ''}. <a href={methodHref} className="underline">{T(l, 'Método y fuentes', 'Method and sources')}</a></p>}
     </div>

@@ -5,7 +5,7 @@
 import { useEffect, useMemo, useState } from 'react';
 import SelectField from '../ui/SelectField';
 import { T, Frame, Botones, type L } from './kit';
-import { readParams, updateURL } from '../../lib/url-state';
+import { readParams, updateURL, lienPartage } from '../../lib/url-state';
 import { festivos, sumarHabiles, habilesEntre, weekday, type FestivoId } from '../../lib/engine/fechas';
 import { fechaLarga } from '../../lib/etiquetas';
 
@@ -79,7 +79,7 @@ export default function FestivosCalc({ lang: l, methodHref, anio: a0 }: { lang: 
       {prox && <p className="mt-3 text-navy-800">{T(l, 'Próximo festivo:', 'Next holiday:')} <strong>{fechaLarga(prox.fecha, l)}</strong>, {NOMBRE_FESTIVO[prox.id][l === 'en' ? 1 : 0]}</p>}
       <p className="mt-1 text-sm text-navy-600">{T(l, `${anio}: ${lista.length} festivos, ${lunes} de ellos en lunes.`, `${anio}: ${lista.length} public holidays, ${lunes} of them on a Monday.`)}</p>
       <div className="no-print mt-4 flex flex-wrap gap-2 text-sm">
-        <button type="button" onClick={() => navigator.clipboard?.writeText(window.location.href)} className="rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50">{T(l, 'Enlace para compartir', 'Share link')}</button>
+        <button type="button" onClick={() => navigator.clipboard?.writeText(lienPartage())} className="rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50">{T(l, 'Enlace para compartir', 'Share link')}</button>
         <button type="button" onClick={() => window.print()} className="rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50">{T(l, 'Imprimir', 'Print')}</button>
       </div>
       {methodHref && <p className="mt-3 text-xs text-navy-600">{T(l, 'Ley 51 de 1983, Ley 35 de 1939 y Ley 2578 de 2026.', 'Law 51 of 1983, Law 35 of 1939 and Law 2578 of 2026.')} <a href={methodHref} className="underline">{T(l, 'Método y fuentes', 'Method and sources')}</a></p>}
