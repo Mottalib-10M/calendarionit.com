@@ -1,5 +1,5 @@
 {
- "revisado": "2026-12-17",
+ "revisado": "2026-12-18",
  "fuentes": {
   "dian_calendario_2027": {
    "url": "https://www.dian.gov.co/Calendarios/Calendario_Tributario_2027.pdf",
@@ -34,9 +34,10 @@
   },
   "ica_cali": {
    "url": "https://www.cali.gov.co/hacienda/publicaciones/50130/calendario-tributario/",
-   "estado": "error",
-   "detalle": "The operation was aborted due to timeout",
-   "desde": "2026-12-17"
+   "estado": 200,
+   "huella": "ff2dc3357280582a",
+   "bytes": 213995,
+   "desde": "2026-12-18"
   },
   "ica_barranquilla": {
    "url": "https://barranquilla.gov.co/hacienda/calendario-tributario",
