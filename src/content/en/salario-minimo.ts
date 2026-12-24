@@ -17,7 +17,7 @@ export default defineText({
     return [
       { q: 'Did the court suspension mean employers had to claw back pay?', a: `No. While Decree 1469 of 2025 was suspended, Decree 0159 of 2026 kept the minimum wage at the same ${h.cop(N.smmlv)}, and since July 2026 Decree 1469 applies again. At no point was there a different minimum wage, so there is nothing to recalculate. What remains open is the Council of State's ruling on the merits.` },
       { q: 'What is one day of minimum wage worth in 2026?', a: `The monthly minimum divided by 30: ${h.cop(N.smmlv / 30)} a day, without the transport allowance. That daily figure is the unit for dismissal pay under Labour Code art. 64 and for paid-out holidays. For an hourly figure, divide again by the daily hours, which depend on the maximum working week in force.` },
-      { q: 'When will the 2027 minimum wage be known?', a: `It is yet to be published. Law 278 of 1996, art. 8, gives the standing wage commission (Comisión Permanente de Concertación de Políticas Salariales y Laborales) until December 15 to agree on it. Without consensus, the Government sets it by decree no later than December 30, and it applies from January 1, 2027. This page will be updated when the decree is out.` },
+      { q: 'When will the 2027 minimum wage be known?', a: `As of December 24, 2026, the 2027 decree has not been published yet. Law 278 of 1996, art. 8, gives the standing wage commission (Comisión Permanente de Concertación de Políticas Salariales y Laborales) until December 15 to agree on it. Without consensus, the Government sets it by decree no later than December 30, and it applies from January 1, 2027. This page will be updated when the decree is out.` },
     ];
   },
   body: (h) => {

@@ -66,7 +66,10 @@ writeFileSync(FILE, JSON.stringify(out, null, 1) + '\n');
 // Fuentes que deben responder (no las del año siguiente, que dan 404 hasta su publicación).
 const DIAS_CIEGA = 7;
 const ciegas = Object.entries(out.fuentes).filter(([k, f]) => (k === `dian_calendario_${anio}` || k.startsWith('ica_'))
-  && f.estado !== 200 && (Date.parse(hoy) - Date.parse(f.desde)) / 864e5 > DIAS_CIEGA);
+  && f.estado !== 200 && f.estado !== 403 && (Date.parse(hoy) - Date.parse(f.desde)) / 864e5 > DIAS_CIEGA);
+// 403 = el sitio rechaza a los robots (Bogotá, Cali, Barranquilla): desde aquí no se puede vigilar. Se avisa sin hacer fallar la
+// tarea (un fallo diario ya no señalaba nada) y la fuente se relee a mano: una línea por ciudad en echeances.json.
+for (const [k, f] of Object.entries(out.fuentes)) if (f.estado === 403) console.log(`::warning::Fuente cerrada a los robots (403), a releer a mano: ${k} (${f.url}).`);
 for (const [k, f] of ciegas) console.log(`::warning::Vigilancia ciega: ${k} responde ${f.estado} desde ${f.desde} (${f.url}). Revisar la fuente a mano.`);
 if (cambios.length) {
   console.log('\nA revisar a mano (no se publica nada sin leer la norma):\n- ' + cambios.join('\n- '));
