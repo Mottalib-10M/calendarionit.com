@@ -43,7 +43,7 @@ export default defineText({
 <p>Barranquilla ya viene seleccionada: escriba el último dígito del NIT y elija entre grandes contribuyentes, régimen común o simplificado preferencial. Cada régimen trae su propio ritmo de retenciones; el botón de calendario descarga todas las fechas.</p>
 <h2>Declaración anual: febrero de 2026 y febrero de 2027</h2>
 ${h.table(['Último dígito', 'Año gravable 2025 (vence en 2026)', 'Año gravable 2026 (vence en 2027)'], filas, 'Resolución DSH 001 de 2024 y Resolución DSH 003 de 2025, según la página oficial del calendario tributario', ['l', 'l', 'l'])}
-<p>El calendario de Barranquilla ya fija la declaración del año gravable 2026, algo que Medellín, Cali y Bucaramanga todavía no han fijado. El dígito 0 abre la ventana y el 1 la cierra.</p>
+<p>El calendario de Barranquilla ya fija la declaración del año gravable 2026, igual que ${h.a('ica-medellin', 'Medellín')} y Bucaramanga; Cali aún no lo ha hecho, al 30 de diciembre de 2026. El dígito 0 abre la ventana y el 1 la cierra.</p>
 <h2>Tres ritmos de retención del ICA en Barranquilla</h2>
 <ul>
 <li>Grandes contribuyentes: declaración mensual de retenciones y autorretenciones, por último dígito.</li>

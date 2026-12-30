@@ -11,6 +11,9 @@ const datos = (h: Helpers) => {
 };
 const ORDEN = ['0', '9', '8', '7', '6', '5', '4', '3', '2', '1'];
 
+/** « 24-feb » : fecha corta para la tabla 2027 ; el año solo si no es 2027. */
+const corto = (_h: Helpers, iso: string) => `${Number(iso.slice(8))}-${['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][Number(iso.slice(5, 7)) - 1]}${iso.startsWith('2027') ? '' : `-${iso.slice(0, 4)}`}`;
+
 export default defineText({
   slug: 'ica-medellin',
   nav: 'ICA Medellín',
@@ -28,21 +31,28 @@ export default defineText({
     return [
       { q: '¿Si declaré el ICA en Medellín a tiempo, cuándo tengo que pagarlo?', a: `Hasta el ${h.date(pago)}, con la factura que el Distrito genera en mayo a partir de su declaración, siempre que la Administración la haya procesado. Si al presentar eligió «Declarar y pagar», o si es autorretenedor u ocasional, el pago debía hacerse en el mismo momento de la presentación. Así lo dice el parágrafo 1 del artículo 3 de la Resolución 202550100057 de 2025.` },
       { q: '¿Debo presentar la declaración de ReteICA en Medellín si no retuve nada?', a: `No. La Resolución 202550100057 de 2025 dice que no es obligatorio presentar la declaración de retención en la fuente de industria y comercio en el bimestre en que no se practicaron retenciones. Si retuvo en el quinto bimestre de 2026, la fecha límite para declarar y pagar es el ${h.date(rete[4].fechas.todos)}, igual para todos los NIT.` },
-      { q: '¿Cuándo sale el calendario del ICA de Medellín para 2027?', a: `Todavía no está publicado. El de 2026 se fijó con la ${datos(h).c.acto}. Mientras no se expida la resolución de 2027, esta página no muestra fechas para la declaración del año gravable 2026. Sí incluye el ReteICA de noviembre y diciembre de 2026, que vence en enero de 2027.` },
+      { q: '¿Cuándo se declara el ICA de Medellín en 2027?', a: `Del ${h.date(h.M.ICA_2027.medellin!.regimenes.ordinario[0].fechas['0'])} (NIT terminado en 0) al ${h.date(h.M.ICA_2027.medellin!.regimenes.ordinario[0].fechas['1'])} (terminado en 1), según la ${h.M.ICA_2027.medellin!.acto}. Es la declaración del año gravable 2026 del régimen ordinario. El calendario que publicó el Distrito no indica la fecha de pago de la factura; autorretenedores y ocasionales pagan al presentar la declaración.` },
     ];
   },
   body: (h) => {
     const { c, decl, simp, rete } = datos(h);
-    const filasDecl = ORDEN.map((d) => [d, h.date(decl[d])]);
-    const filasBim = simp.filas.map((f, i) => [`${i + 1}`, h.date(f.fechas.todos), h.date(rete[i].fechas.todos)]);
+    const filasDecl = ORDEN.map((d) => [d, h.date(decl[d]).replace(' de 2026', '')]);
+    const filasBim = simp.filas.map((f, i) => [`${i + 1}`, h.date(f.fechas.todos).replace(' de 2026', ''), h.date(rete[i].fechas.todos).replace(' de 2026', '')]);
+    const c27 = h.M.ICA_2027.medellin!, d27 = c27.regimenes.ordinario[0].fechas;
+    const bim27 = c27.regimenes.simplificado.map((f, i) => [`${i + 1}`, corto(h, f.fechas.todos), corto(h, c27.retencion[i].fechas.todos)]);
     return `
 <h2>Cómo usar la calculadora</h2>
-<p>La herramienta ya está en Medellín: escriba el último dígito de su NIT, elija régimen ordinario o simplificado y marque ReteICA si retiene. El archivo .ics lleva las fechas a su agenda.</p>
+<p>Escriba el último dígito de su NIT, elija régimen ordinario o simplificado y marque ReteICA si retiene. El .ics las lleva a su agenda.</p>
 <h2>Declaración anual del ICA de Medellín, año gravable 2025, por último dígito</h2>
-${h.table(['Último dígito', 'Fecha límite para declarar'], filasDecl, `${c.acto}, art. 1. El calendario empieza por el dígito 0`, ['l', 'l'])}
-<p>El orden es inverso: el NIT terminado en 0 declaró primero y el terminado en 1, último. Después, todos pagan la factura en la misma fecha.</p>
+${h.table(['Último dígito', 'Fecha límite para declarar'], filasDecl, `Año 2026, ${c.acto}, art. 1. El calendario empieza por el dígito 0`, ['l', 'l'])}
+<p>Después, todos pagan la factura en la misma fecha.</p>
 <h2>Régimen simplificado y ReteICA: seis bimestres</h2>
-${h.table(['Bimestre', 'Cobro régimen simplificado', 'ReteICA (declarar y pagar)'], filasBim, 'Fechas únicas, sin distinción por NIT', ['l', 'l', 'l'])}
-<p>El Distrito liquida el impuesto del simplificado y envía el cobro. Quien está en el ${h.a('simple', 'Régimen Simple de Tributación')} no puede estar en este régimen municipal, según el Acuerdo 093 de 2023, art. 62. Compare con el ${h.a('ica-bogota', 'ICA de Bogotá')}.</p>`;
+${h.table(['Bimestre', 'Cobro régimen simplificado', 'ReteICA (declarar y pagar)'], filasBim, 'Fechas únicas de 2026, sin distinción por NIT', ['l', 'l', 'l'])}
+<h2>ICA Medellín 2027: fechas por dígito y ReteICA</h2>
+${h.table(['Último dígito', ...ORDEN], [['Abril de 2027', ...ORDEN.map((d) => String(Number(d27[d].slice(8))))]], 'Declaración del año gravable 2026', ['l', ...ORDEN.map(() => 'r' as const)])}
+<p><a href="${c27.url}" target="_blank" rel="nofollow noopener noreferrer">Resolución 202650009035 de 2026</a>. La autorretención del sexto bimestre vence antes, el 22 de diciembre.</p>
+<h3>Simplificado y ReteICA 2027</h3>
+${h.table(['Bimestre de 2027', 'Simplificado', 'ReteICA'], bim27, '', ['l', 'l', 'l'])}
+<p>El Distrito liquida el impuesto del simplificado y envía el cobro. Quien está en el ${h.a('simple', 'Régimen Simple de Tributación')} no puede estar en él (Acuerdo 093 de 2023, art. 62). Vea el ${h.a('ica-bogota', 'ICA de Bogotá')}.</p>`;
   },
 });

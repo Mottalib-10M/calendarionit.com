@@ -311,13 +311,28 @@
     "es": "DIAN, micrositio de renta de personas naturales, año gravable 2025",
     "en": "DIAN, individual income tax microsite, tax year 2025"
    }
+  },
+  "minimo2027": {
+   "url": "https://www.unidadsolidaria.gov.co/Prensa/Noticias-Incremento-salario-minimo-2027",
+   "label": {
+    "es": "Unidad Solidaria, Gobierno de Colombia: salario mínimo y auxilio de transporte de 2027",
+    "en": "Unidad Solidaria, Government of Colombia: 2027 minimum wage and transport allowance"
+   }
   }
  },
  "nomina": {
   "smmlv": 1750905,
   "smmlv_2025": 1423500,
   "smmlv_acto": "Decreto 1469 del 29 de diciembre de 2025",
-  "smmlv_2027": null,
+  "minimo_2027": {
+   "smmlv": 1927746,
+   "auxilio": 294254,
+   "smmlv_acto": "Decreto 1985 del 23 de diciembre de 2026",
+   "auxilio_acto": "Decreto 1986 del 23 de diciembre de 2026",
+   "desde": "2027-01-01",
+   "revisado": "2026-12-30",
+   "_nota": "Valores leídos el 2026-12-30 en la página de la Unidad Administrativa Especial de Organizaciones Solidarias (Gobierno). Los PDF de los decretos en dapre.presidencia.gov.co están tras un control contra robots: no se abrieron directamente."
+  },
   "smmlv_2027_regla": "Ley 278 de 1996, art. 8: la Comisión decide a más tardar el 15 de diciembre; si no hay acuerdo, el Gobierno lo fija a más tardar el 30 de diciembre",
   "auxilio": 249095,
   "auxilio_acto": "Decreto 1470 del 29 de diciembre de 2025",

@@ -6,7 +6,7 @@ import { useEffect, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import { T, cop, nr, Frame, ResultPanel, Botones, type L } from './kit';
 import { readParams, updateURL } from '../../lib/url-state';
-import { liquidacion, AUXILIO, type Contrato } from '../../lib/engine/nomina';
+import { liquidacion, minimoDe, type Contrato } from '../../lib/engine/nomina';
 
 declare const __BUILD_DAY__: string;
 const hace = (iso: string, anios: number) => `${Number(iso.slice(0, 4)) - anios}${iso.slice(4)}`;
@@ -67,7 +67,7 @@ export default function LiquidacionCalc({ lang: l, methodHref }: { lang: L; meth
     <ResultPanel lang={l} head={T(l, 'Total de la liquidación', 'Final settlement')} value={r ? cop(r.total, l) : '—'}
       sub={r ? T(l, `${nr(r.dias, l)} días trabajados (año de 360 días)`, `${nr(r.dias, l)} days worked (360-day year)`) : T(l, 'Revise las fechas', 'Check the dates')}
       rows={rows} methodHref={methodHref}
-      notes={r?.auxilio ? [T(l, `Incluye el auxilio de transporte (${cop(AUXILIO, l)}) en la base de cesantías, intereses y prima.`, `Includes the transport allowance (${cop(AUXILIO, l)}) in the base for severance, interest and bonus.`)] : []}
+      notes={r?.auxilio ? [T(l, `Incluye el auxilio de transporte (${cop(minimoDe(retiro).auxilio, l)}) en la base de cesantías, intereses y prima.`, `Includes the transport allowance (${cop(minimoDe(retiro).auxilio, l)}) in the base for severance, interest and bonus.`)] : []}
       hyp={T(l, 'Salario fijo. Cesantías de años anteriores ya consignadas en el fondo y prima del semestre anterior ya pagada. Sin descontar aportes ni retención.', 'Fixed salary. Earlier years of severance already paid into the fund and last half-year bonus already paid. No deductions or withholding.')}
       copyText={r ? `${T(l, 'Liquidación', 'Settlement')}: ${cop(r.total, l)}` : ''} />
   );

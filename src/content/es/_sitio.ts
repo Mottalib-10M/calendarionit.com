@@ -38,7 +38,7 @@ export default defineSitio({
     faqs: (h) => [
       { q: '¿Cómo se comprueba que una fecha del calendario es correcta?', a: 'Cada fecha se copia del documento oficial y pasa dos controles: se compara con la imagen del PDF de la DIAN o de la resolución municipal, y una prueba automática verifica que cae en día hábil según los festivos del año. Si una fecha no pasa, no se publica hasta resolver la diferencia con la fuente.' },
       { q: '¿Por qué algunas ciudades no tienen calendario de ICA en la web?', a: 'Porque solo publicamos el ICA de una ciudad cuando leemos su resolución en una fuente oficial. Si el portal de la alcaldía bloquea la consulta o el documento no está publicado, preferimos dejarla fuera antes que copiar fechas de un blog o de un software contable que pueden estar desactualizadas o mal transcritas.' },
-      { q: '¿Con qué frecuencia se revisan los valores de nómina?', a: `Cada vez que se publica una norma que los cambia y, como mínimo, cada diciembre, cuando salen el salario mínimo y el auxilio de transporte del año siguiente. La última revisión de esta versión es del ${h.date(h.P.retrieved_at)}. Los valores de 2027 aparecerán «por publicarse» hasta que exista el decreto.` },
+      { q: '¿Con qué frecuencia se revisan los valores de nómina?', a: `Cada vez que se publica una norma que los cambia y, como mínimo, cada diciembre, cuando salen el salario mínimo y el auxilio de transporte del año siguiente. La última revisión es del ${h.date(h.P.nomina.minimo_2027.revisado)}: incluye el mínimo y el auxilio de 2027, que se aplican a las fechas desde el 1 de enero. La UVT de 2027 sigue «por publicarse».` },
     ],
   },
 });

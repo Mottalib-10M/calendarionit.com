@@ -38,7 +38,7 @@ export default defineSitio({
     faqs: (h) => [
       { q: 'How do you check that a calendar date is right?', a: 'Every date is copied from the official document and goes through two checks: it is compared with the rendered DIAN PDF or city resolution, and an automated test confirms it falls on a business day given that year’s holidays. A date that fails is not published until the difference with the source is resolved.' },
       { q: 'Why are some cities missing from the ICA calendar?', a: 'Because we only publish a city’s ICA dates once we have read its resolution from an official source. If the city hall website blocks access or the document is not published, we would rather leave the city out than copy dates from a blog or an accounting software vendor that may be outdated or mistyped.' },
-      { q: 'How often are the payroll figures reviewed?', a: `Whenever a rule that changes them is published and, at the least, every December, when next year’s minimum wage and transport allowance are set. This version was last reviewed on ${h.date(h.P.retrieved_at)}. The 2027 figures will show as yet to be published until the decree exists.` },
+      { q: 'How often are the payroll figures reviewed?', a: `Whenever a rule that changes them is published and, at the least, every December, when next year’s minimum wage and transport allowance are set. The last review was on ${h.date(h.P.nomina.minimo_2027.revisado)}: it covers the 2027 minimum wage and allowance, applied to dates from January 1. The 2027 UVT is still shown as yet to be published.` },
     ],
   },
 });

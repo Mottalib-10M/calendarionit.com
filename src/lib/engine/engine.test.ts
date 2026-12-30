@@ -1,7 +1,7 @@
 import { describe, it, expect } from 'vitest';
 import { festivos, esHabil, sumarHabiles, pascua } from './fechas';
-import { vencimientos, cubre, nitBase, proximo, ics } from './calendario';
-import { dias360, liquidacion, retencion, tabla383, neto, recargoDominical, jornadaSemanal, indemnizacionDias, SMMLV, obligadoDeclarar } from './nomina';
+import { vencimientos, cubre, nitBase, proximo, ics, ICA_2027 } from './calendario';
+import { dias360, liquidacion, retencion, tabla383, neto, recargoDominical, jornadaSemanal, indemnizacionDias, SMMLV, obligadoDeclarar, basePrestaciones, conAuxilio } from './nomina';
 
 describe('festivos', () => {
   it('2026 : 19 festivos, la lista oficial', () => {
@@ -34,8 +34,10 @@ describe('calendario por NIT', () => {
     const v = vencimientos({ nit: '900123453', tipo: 'pj', iva: 'bim', retenedor: true, rst: false, activos: false, patrimonio: false, precios: false, ciudad: 'bogota', reteica: true });
     expect(v.filter((x) => x.obligacion === 'renta_pj').map((x) => x.fecha)).toEqual(['2026-05-14', '2026-07-14']);
     expect(v.filter((x) => x.obligacion === 'retencion')).toHaveLength(12);
-    expect(v.filter((x) => x.obligacion === 'ica')).toHaveLength(6);
-    expect(v.filter((x) => x.obligacion === 'reteica')).toHaveLength(6);
+    expect(v.filter((x) => x.obligacion === 'ica' && x.periodo.startsWith('2026'))).toHaveLength(6);
+    expect(v.filter((x) => x.obligacion === 'ica' && x.periodo.startsWith('2027')).map((x) => x.fecha)).toEqual(['2027-04-09', '2027-06-11', '2027-08-20', '2027-10-08', '2027-12-10', '2028-02-11']);
+    expect(v.filter((x) => x.obligacion === 'reteica' && x.periodo.startsWith('2026'))).toHaveLength(6);
+    expect(v.filter((x) => x.obligacion === 'reteica' && x.periodo.startsWith('2027'))).toHaveLength(6);
     expect([...v].sort((a, b) => a.fecha.localeCompare(b.fecha))).toEqual(v);
     expect(proximo(v, '2026-10-21')).toBeGreaterThan(0);
   });
@@ -85,6 +87,19 @@ describe('nómina', () => {
     const n = neto(SMMLV);
     expect(n.auxilio).toBe(249095);
     expect(n.neto).toBeCloseTo(SMMLV + 249095 - 0.08 * SMMLV, 6);
+  });
+  it('mínimo y auxilio de 2027 desde el 1 de enero (Decretos 1985 y 1986 de 2026)', () => {
+    const n = neto(1927746, false, '2027-01-01');
+    expect(n.auxilio).toBe(294254); expect(n.devengado).toBe(2222000); expect(n.neto).toBeCloseTo(2222000 - 154219.68, 2);
+    expect(conAuxilio(3855492, '2027-01-01')).toBe(true); expect(conAuxilio(3855492, '2026-12-31')).toBe(false);
+    expect(basePrestaciones(1927746, undefined, '2027-06-30')).toBe(2222000);
+    expect(liquidacion({ salario: 1927746, ingreso: '2027-01-01', retiro: '2027-12-31', despido: false, contrato: 'indefinido', vacTomadas: 0 }).cesantias).toBeCloseTo(2222000, 0);
+  });
+  it('ICA 2027: todas las fechas publicadas caen en día hábil y cubren los diez dígitos', () => {
+    for (const [id, c] of Object.entries(ICA_2027)) for (const f of [...Object.values(c!.regimenes).flat(), ...c!.retencion]) {
+      for (const x of Object.values(f.fechas)) expect(esHabil(x), `${id} ${f.periodo} ${x}`).toBe(true);
+      for (let d = 0; d < 10; d++) expect(Object.keys(f.fechas).filter((k) => cubre(k, String(d))), `${id} ${f.periodo} ${d}`).toHaveLength(1);
+    }
   });
   it('recargo dominical y jornada por fecha', () => {
     expect(recargoDominical('2026-06-30')).toBe(0.8);

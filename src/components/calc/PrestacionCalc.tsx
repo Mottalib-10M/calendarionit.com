@@ -3,7 +3,7 @@ import { useEffect, useState } from 'react';
 import NumberField from '../ui/NumberField';
 import { T, cop, nr, Frame, ResultPanel, type L } from './kit';
 import { readParams, updateURL } from '../../lib/url-state';
-import { dias360, basePrestaciones, conAuxilio, cesantias, interesesCesantias, prima, vacacionesDias, vacacionesValor, AUXILIO } from '../../lib/engine/nomina';
+import { dias360, basePrestaciones, conAuxilio, cesantias, interesesCesantias, prima, vacacionesDias, vacacionesValor, minimoDe } from '../../lib/engine/nomina';
 
 declare const __BUILD_DAY__: string;
 type Tipo = 'cesantias' | 'prima' | 'vacaciones';
@@ -26,8 +26,8 @@ export default function PrestacionCalc({ lang: l, methodHref, tipo }: { lang: L;
   useEffect(() => { if (listo) updateURL({ s, a: desde, b: hasta }); }, [s, desde, hasta, listo]);
   const ok = /^\d{4}-\d{2}-\d{2}$/.test(desde) && /^\d{4}-\d{2}-\d{2}$/.test(hasta) && hasta >= desde;
   const dias = ok ? dias360(desde, hasta) : 0;
-  const aux = conAuxilio(s);
-  const base = basePrestaciones(s, aux);
+  const aux = conAuxilio(s, hasta);
+  const base = basePrestaciones(s, aux, hasta);
   const inp = 'tabular-nums h-12 w-full rounded-lg border border-navy-300 bg-white px-3 text-navy-900 focus:border-accent-500 focus:outline-none focus:ring-2 focus:ring-accent-500/20';
   let head = '', value = 0, rows: Array<{ label: string; value: string; strong?: boolean; note?: boolean }> = [], hyp = '';
   if (tipo === 'cesantias') {
@@ -48,7 +48,7 @@ export default function PrestacionCalc({ lang: l, methodHref, tipo }: { lang: L;
   }
   const form = (
     <>
-      <NumberField id="pre-s" label={T(l, 'Salario mensual', 'Monthly salary')} value={s} onChange={setS} unit="COP" max={200000000} lang={l} help={aux ? T(l, `Con auxilio de transporte de ${cop(AUXILIO, l)}`, `With transport allowance of ${cop(AUXILIO, l)}`) : undefined} />
+      <NumberField id="pre-s" label={T(l, 'Salario mensual', 'Monthly salary')} value={s} onChange={setS} unit="COP" max={200000000} lang={l} help={aux ? T(l, `Con auxilio de transporte de ${cop(minimoDe(hasta).auxilio, l)}`, `With transport allowance of ${cop(minimoDe(hasta).auxilio, l)}`) : undefined} />
       <div className="grid grid-cols-2 gap-x-4">
         <div><label htmlFor="pre-a" className="mb-1 block text-sm font-medium text-navy-700">{T(l, 'Desde', 'From')}</label><input id="pre-a" type="date" value={desde} onChange={(e) => setDesde(e.target.value)} className={inp} /></div>
         <div><label htmlFor="pre-b" className="mb-1 block text-sm font-medium text-navy-700">{T(l, 'Hasta', 'To')}</label><input id="pre-b" type="date" value={hasta} onChange={(e) => setHasta(e.target.value)} className={inp} /></div>

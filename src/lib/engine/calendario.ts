@@ -1,10 +1,11 @@
 /**
  * Calendario por NIT : a partir de los últimos dígitos del NIT (sin dígito de verificación) y del tipo de
  * contribuyente, todas las fechas del año, nacionales (calendario DIAN 2026, Decreto 2229 de 2023) y
- * municipales (ICA de la ciudad elegida). Datos : src/data/calendario-2026.json y src/data/ica-2026.json.
+ * municipales (ICA de la ciudad elegida). Datos : src/data/calendario-2026.json y src/data/ica-2026.json, ica-2027.json.
  */
 import CAL from '../../data/calendario-2026.json';
 import ICA from '../../data/ica-2026.json';
+import ICA27 from '../../data/ica-2027.json';
 import type { ISO } from './fechas';
 
 export type Tipo = 'pn' | 'pj' | 'gc';
@@ -62,6 +63,8 @@ export interface Ciudad {
   regimenes: Regimen[]; retencion: { nombre: Txt; filas: Fila[] } | null;
 }
 export const CIUDADES = (ICA as unknown as { ciudades: Ciudad[] }).ciudades;
+/** Fechas de 2027 de las ciudades que ya publicaron su resolución (las demás : undefined). */
+export const ICA_2027 = ICA27.ciudades as unknown as Record<string, { acto: string; url: string; regimenes: Record<string, Fila[]>; retencion: Fila[] } | undefined>;
 export const ICA_RETRIEVED = (ICA as { retrieved_at: string }).retrieved_at;
 
 /** Todas las fechas del año para un contribuyente, ordenadas. */
@@ -90,8 +93,9 @@ export function vencimientos(o: Opciones): Vencimiento[] {
   const c = CIUDADES.find((x) => x.id === o.ciudad);
   if (c) {
     const reg = c.regimenes.find((x) => x.id === o.regimenIca) ?? c.regimenes[0];
-    for (const r of reg?.filas ?? []) { const x = fechaDe(r.fechas, o.nit); if (x) out.push({ fecha: x[1], obligacion: r.ob ?? 'ica', periodo: r.periodo, accion: r.accion, ciudad: c.id, clave: x[0] }); }
-    if (o.reteica && c.retencion) for (const r of c.retencion.filas) { const x = fechaDe(r.fechas, o.nit); if (x) out.push({ fecha: x[1], obligacion: 'reteica', periodo: r.periodo, accion: r.accion, ciudad: c.id, clave: x[0] }); }
+    const c27 = ICA_2027[c.id];
+    for (const r of [...(reg?.filas ?? []), ...(c27?.regimenes[reg?.id] ?? [])]) { const x = fechaDe(r.fechas, o.nit); if (x) out.push({ fecha: x[1], obligacion: r.ob ?? 'ica', periodo: r.periodo, accion: r.accion, ciudad: c.id, clave: x[0] }); }
+    if (o.reteica && c.retencion) for (const r of [...c.retencion.filas, ...(c27?.retencion ?? [])]) { const x = fechaDe(r.fechas, o.nit); if (x) out.push({ fecha: x[1], obligacion: 'reteica', periodo: r.periodo, accion: r.accion, ciudad: c.id, clave: x[0] }); }
   }
   return out.sort((a, b) => a.fecha.localeCompare(b.fecha) || a.obligacion.localeCompare(b.obligacion));
 }

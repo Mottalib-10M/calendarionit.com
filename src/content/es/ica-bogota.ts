@@ -37,13 +37,18 @@ export default defineText({
     const bim = reg(h, 'bimestral').filas, rete = B(h).retencion!.filas, anual = una(reg(h, 'anual').filas[0]);
     const rows = bim.map((r, i) => [periodo(r.periodo, 'es'), corto(una(r)), corto(una(rete[i]))]);
     rows.push(['Año gravable 2026, anual y preferencial', corto(anual), 'no aplica']);
+    const c27 = h.M.ICA_2027.bogota!, r27 = c27.regimenes.bimestral.map((r, i) => [periodo(r.periodo, 'es'), corto(una(r)), corto(una(c27.retencion[i]))]);
+    r27.push(['Año gravable 2027, preferencial', corto(una(c27.regimenes.preferencial[0])), 'no aplica']);
     return `
 <h2>Cómo usar la calculadora</h2>
-<p>Bogotá ya viene seleccionada: elija su régimen de ICA (bimestral, anual o preferencial) y marque ReteICA si es agente de retención. Las fechas distritales se suman a las de la DIAN en la misma lista.</p>
+<p>Elija su régimen de ICA y marque ReteICA si es agente de retención. Las fechas se suman a las de la DIAN.</p>
 <h2>Fechas del ICA en Bogotá para 2026</h2>
 ${h.table(['Periodo', 'ICA bimestral', 'ReteICA'], rows, 'Declaración y pago, Resolución SDH-000195 de 2025', ['l', 'l', 'l'])}
 <p>El ReteICA vence antes que el ICA del mismo bimestre: el de enero-febrero, por ejemplo, el ${h.date(una(rete[0]))}, frente al ${h.date(una(bim[0]))} del impuesto. El sexto bimestre de 2026 se declara en 2027, con fechas ya fijadas por la misma resolución.</p>
-<p>Si su empresa opera en otras ciudades, cada una tiene su calendario: compare con ${h.a('ica-medellin', 'ICA Medellín')} y ${h.a('ica-cali', 'ICA Cali')}. Las obligaciones nacionales, como la ${h.a('renta-pj', 'renta de sociedades')}, siguen el NIT.</p>
+<h2>ICA Bogotá 2027: fechas bimestrales, anual y ReteICA</h2>
+${h.table(['Periodo', 'ICA bimestral', 'ReteICA'], r27, 'Declaración y pago del año gravable 2027', ['l', 'l', 'l'])}
+<p><a href="${c27.url}" target="_blank" rel="nofollow noopener noreferrer">${c27.acto}</a>. Declara cada bimestre quien tuvo un impuesto superior a ${umbral(h)} UVT (${h.cop(umbral(h) * h.P.uvt['2026'])}) en el año gravable 2026; los demás pasan al régimen preferencial, con una declaración anual.</p>
+<p>Si su empresa opera en otras ciudades, compare con ${h.a('ica-medellin', 'ICA Medellín')} y ${h.a('ica-cali', 'ICA Cali')}. Las obligaciones nacionales, como la ${h.a('renta-pj', 'renta de sociedades')}, siguen el NIT.</p>
 `;
   },
 });

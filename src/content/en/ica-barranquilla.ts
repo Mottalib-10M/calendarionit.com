@@ -42,7 +42,7 @@ export default defineText({
 <p>Barranquilla is already selected: enter the last digit of your NIT and choose large taxpayer, ordinary or simplified preferential regime. Each comes with its own withholding rhythm, and the calendar button downloads every date.</p>
 <h2>Annual return: February 2026 and February 2027</h2>
 ${h.table(['Last digit', '2025 tax year (due 2026)', '2026 tax year (due 2027)'], rows, 'Resolutions DSH 001 of 2024 and DSH 003 of 2025, as shown on the official tax calendar page', ['l', 'l', 'l'])}
-<p>Barranquilla has already fixed the return for the 2026 tax year, which Medellín, Cali and Bucaramanga have not. Digit 0 opens the window and digit 1 closes it.</p>
+<p>Barranquilla has already fixed the return for the 2026 tax year, as have ${h.a('ica-medellin', 'Medellín')} and Bucaramanga; Cali had not as of December 30, 2026. Digit 0 opens the window and digit 1 closes it.</p>
 <h2>Three ICA withholding rhythms in Barranquilla</h2>
 <ul>
 <li>Large taxpayers: monthly return for withholding and self-withholding, by last digit.</li>

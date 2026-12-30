@@ -45,6 +45,6 @@ ${h.table(['Monthly salary', 'Base', 'Severance', 'Interest'], rows, `Whole of 2
 <li>Before February 15, 2027: the 2026 severance is deposited in the employee's chosen fund.</li>
 <li>If the job ends first: severance and interest for the current year are part of the ${h.a('liquidacion', 'final settlement')}, along with the pro rata ${h.a('prima', 'service bonus')}.</li>
 </ul>
-<p>The 2027 amounts depend on next year's minimum wage, which is yet to be published; the allowance and its cap will move with it. See the ${h.a('salario-minimo', 'current minimum wage')} and how it is set.</p>`;
+<p>In 2027 the minimum wage is ${h.cop(h.P.nomina.minimo_2027.smmlv)} and the transport allowance ${h.cop(h.P.nomina.minimo_2027.auxilio)} (Decrees 1985 and 1986 of 2026); the calculator applies them to periods ending on or after January 1, 2027. See the ${h.a('salario-minimo', 'current minimum wage')} and how it is set.</p>`;
   },
 });

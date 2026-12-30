@@ -45,6 +45,6 @@ ${h.table(['Salario', 'Base', 'Cesantías', 'Intereses'], filas, `Año calendari
 <li>Antes del 15 de febrero de 2027: consigna las cesantías de 2026 en el fondo elegido por el trabajador.</li>
 <li>Al terminar el contrato: cesantías e intereses del año en curso se pagan con la ${h.a('liquidacion', 'liquidación laboral')}, junto con la ${h.a('prima', 'prima de servicios')} proporcional.</li>
 </ul>
-<p>Los valores de 2027 dependen del salario mínimo de ese año, que está por publicarse; el auxilio y el tope de dos mínimos cambiarán con él. Vea el ${h.a('salario-minimo', 'salario mínimo vigente')} y cómo se fija.</p>`;
+<p>En 2027 el salario mínimo es de ${h.cop(h.P.nomina.minimo_2027.smmlv)} y el auxilio de transporte de ${h.cop(h.P.nomina.minimo_2027.auxilio)} (Decretos 1985 y 1986 de 2026); la calculadora los aplica a los períodos que terminan desde el 1 de enero de 2027. Vea el ${h.a('salario-minimo', 'salario mínimo vigente')} y cómo se fija.</p>`;
   },
 });

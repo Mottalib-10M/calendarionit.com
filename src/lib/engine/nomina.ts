@@ -12,6 +12,9 @@ const R = P.renta;
 export const SMMLV = N.smmlv;
 export const AUXILIO = N.auxilio;
 export const UVT = P.uvt['2026'];
+/** Salario mínimo y auxilio de transporte vigentes en una fecha (2027 : Decretos 1985 y 1986 de 2026). */
+export const minimoDe = (fecha: ISO) => (fecha >= N.minimo_2027.desde ? N.minimo_2027 : N);
+const F26: ISO = '2026-12-31';
 
 /**
  * Días laborados en año comercial de 360 días (meses de 30 días), fecha de inicio y de fin incluidas.
@@ -28,10 +31,10 @@ export function dias360(desde: ISO, hasta: ISO): number {
   return (b.getUTCFullYear() - a.getUTCFullYear()) * 360 + (b.getUTCMonth() - a.getUTCMonth()) * 30 + (d2 - d1) + 1;
 }
 
-/** Derecho al auxilio de transporte : salario de hasta dos salarios mínimos (Decreto 1470 de 2025). */
-export const conAuxilio = (salario: number) => salario <= N.auxilio_tope_smmlv * SMMLV;
+/** Derecho al auxilio de transporte : salario de hasta dos salarios mínimos (Decretos 1470 de 2025 y 1986 de 2026). */
+export const conAuxilio = (salario: number, fecha = F26) => salario <= N.auxilio_tope_smmlv * minimoDe(fecha).smmlv;
 /** Base de cesantías, intereses y prima : salario + auxilio de transporte cuando aplica (Ley 1 de 1963, art. 7). */
-export const basePrestaciones = (salario: number, auxilio = conAuxilio(salario)) => salario + (auxilio ? AUXILIO : 0);
+export const basePrestaciones = (salario: number, auxilio?: boolean, fecha = F26) => salario + ((auxilio ?? conAuxilio(salario, fecha)) ? minimoDe(fecha).auxilio : 0);
 
 export const cesantias = (base: number, dias: number) => (base * dias) / 360;
 export const interesesCesantias = (ces: number, dias: number) => (ces * dias * N.intereses_cesantias) / 360;
@@ -42,10 +45,10 @@ export const vacacionesValor = (salario: number, diasVac: number) => (salario / 
 
 export type Contrato = 'indefinido' | 'fijo' | 'obra';
 /** Días de salario de la indemnización por despido sin justa causa (CST art. 64). */
-export function indemnizacionDias(o: { contrato: Contrato; salario: number; diasServicio: number; diasFaltantes?: number }): number {
+export function indemnizacionDias(o: { contrato: Contrato; salario: number; diasServicio: number; diasFaltantes?: number; fecha?: ISO }): number {
   if (o.contrato === 'fijo') return Math.max(0, o.diasFaltantes ?? 0);
   if (o.contrato === 'obra') return Math.max(N.indemnizacion.obra_minimo, o.diasFaltantes ?? 0);
-  const t = o.salario < N.indemnizacion.umbral_smmlv * SMMLV ? N.indemnizacion.bajo : N.indemnizacion.alto;
+  const t = o.salario < N.indemnizacion.umbral_smmlv * minimoDe(o.fecha ?? F26).smmlv ? N.indemnizacion.bajo : N.indemnizacion.alto;
   return o.diasServicio <= 360 ? t.primer_anio : t.primer_anio + (t.adicional * (o.diasServicio - 360)) / 360;
 }
 
@@ -64,14 +67,14 @@ export function liquidacion(o: { salario: number; ingreso: ISO; retiro: ISO; des
   const sem = o.retiro.slice(5, 7) <= '06' ? `${y}-01-01` : `${y}-07-01`;
   const iniSem = o.ingreso > sem ? o.ingreso : sem;
   const dias = dias360(o.ingreso, o.retiro), diasAnio = dias360(iniAnio, o.retiro), diasSemestre = dias360(iniSem, o.retiro);
-  const auxilio = conAuxilio(o.salario);
-  const base = basePrestaciones(o.salario, auxilio);
+  const auxilio = conAuxilio(o.salario, o.retiro);
+  const base = basePrestaciones(o.salario, auxilio, o.retiro);
   const ces = cesantias(base, diasAnio);
   const int = interesesCesantias(ces, diasAnio);
   const pri = prima(base, diasSemestre);
   const vacDias = Math.max(0, vacacionesDias(dias) - o.vacTomadas);
   const vac = vacacionesValor(o.salario, vacDias);
-  const indemDias = o.despido ? indemnizacionDias({ contrato: o.contrato, salario: o.salario, diasServicio: dias, diasFaltantes: o.diasFaltantes }) : 0;
+  const indemDias = o.despido ? indemnizacionDias({ contrato: o.contrato, salario: o.salario, diasServicio: dias, diasFaltantes: o.diasFaltantes, fecha: o.retiro }) : 0;
   const indem = (o.salario / 30) * indemDias;
   return { dias, diasAnio, diasSemestre, base, auxilio, cesantias: ces, intereses: int, prima: pri, vacDias, vacaciones: vac, indemDias, indemnizacion: indem, total: ces + int + pri + vac + indem };
 }
@@ -95,13 +98,14 @@ export function recargos(o: { salario: number; horasMes: number; fecha: ISO; hNo
 }
 
 /** Aporte al Fondo de Solidaridad Pensional a cargo del trabajador (Ley 100 de 1993, arts. 20 y 27). */
-export const fsp = (ibc: number) => [...N.fsp].reverse().find((x) => ibc >= x.desde * SMMLV)?.pct ?? 0;
+export const fsp = (ibc: number, fecha = F26) => [...N.fsp].reverse().find((x) => ibc >= x.desde * minimoDe(fecha).smmlv)?.pct ?? 0;
 export interface Neto { salario: number; auxilio: number; devengado: number; salud: number; pension: number; fsp: number; deducciones: number; neto: number; ibc: number }
 /** Salario neto del trabajador antes de retención en la fuente. */
-export function neto(salario: number, integral = false): Neto {
-  const ibc = Math.min(integral ? salario * N.integral_ibc : salario, N.ibc_max_smmlv * SMMLV);
-  const aux = !integral && conAuxilio(salario) ? AUXILIO : 0;
-  const salud = ibc * N.salud_empleado, pension = ibc * N.pension_empleado, f = ibc * fsp(ibc);
+export function neto(salario: number, integral = false, fecha = F26): Neto {
+  const M = minimoDe(fecha);
+  const ibc = Math.min(integral ? salario * N.integral_ibc : salario, N.ibc_max_smmlv * M.smmlv);
+  const aux = !integral && conAuxilio(salario, fecha) ? M.auxilio : 0;
+  const salud = ibc * N.salud_empleado, pension = ibc * N.pension_empleado, f = ibc * fsp(ibc, fecha);
   const ded = salud + pension + f;
   return { salario, auxilio: aux, devengado: salario + aux, salud, pension, fsp: f, deducciones: ded, neto: salario + aux - ded, ibc };
 }

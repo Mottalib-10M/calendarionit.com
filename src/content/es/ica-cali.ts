@@ -32,7 +32,7 @@ export default defineText({
     return [
       { q: '¿Con qué UVT se mide el rango de ingresos del ICA en Cali?', a: `Con la UVT del año gravable 2025, que fue de ${h.cop(h.P.uvt['2025'])} (${h.P.uvt.acto2025}), según el parágrafo primero del artículo 2 de la Resolución 0607 de 2025. Cuentan solo los ingresos netos obtenidos en Cali durante 2025, no los de todo el país: divídalos entre esa UVT y compárelos con los dos umbrales.` },
       { q: '¿Dónde está el texto de la Resolución 0785 de 2026 de Cali?', a: `No está publicado en la página del Departamento Administrativo de Hacienda. El cambio del cuarto bimestre se conoce por el boletín oficial de la Alcaldía del 27 de agosto de 2026 y por el calendario oficial actualizado en septiembre, que muestran las fechas del 5 al 9 de octubre. Esta página las toma de esas dos publicaciones oficiales; si surge una diferencia, prima lo que diga el ${c.autoridad.es}.` },
-      { q: '¿Cuándo vence el último bimestre de 2026 en Cali?', a: `El sexto bimestre, noviembre y diciembre de 2026, vence entre el ${h.date(b6['1-2'])} para los NIT terminados en 1 y 2 y el ${h.date(b6['9-0'])} para los terminados en 9 y 0. Aplica a grandes contribuyentes y agentes de retención. El calendario de 2027 aún no se ha expedido.` },
+      { q: '¿Cuándo vence el último bimestre de 2026 en Cali?', a: `El sexto bimestre, noviembre y diciembre de 2026, vence entre el ${h.date(b6['1-2'])} para los NIT terminados en 1 y 2 y el ${h.date(b6['9-0'])} para los terminados en 9 y 0. Aplica a grandes contribuyentes y agentes de retención. Al 30 de diciembre de 2026, la página de Hacienda de Cali no muestra todavía el calendario de 2027.` },
     ];
   },
   body: (h) => {

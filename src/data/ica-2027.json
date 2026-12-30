@@ -1,0 +1,401 @@
+{
+ "_lisezmoi": "Calendarios ICA y ReteICA 2027 de las ciudades cuya resolución ya se publicó. Mismo formato que ica-2026.json (la ficha de cada ciudad vive allí); fechas copiadas de la resolución citada, leída en la fuente oficial el día retrieved_at. Al 30/12/2026 faltan Cali y Barranquilla.",
+ "retrieved_at": "2026-12-30",
+ "ciudades": {
+  "bogota": {
+   "acto": "Resolución SDH-000170 del 24 de diciembre de 2026",
+   "url": "https://back.haciendabogota.gov.co/sites/default/files/normatividad/resolucion/tributario/RESOLUCION%20SDH%20-%20000170%20DE%202026%20-%20Resolucion%20Calendario%20tributario%202027%2017122026.pdf",
+   "regimenes": {
+    "bimestral": [
+     {
+      "periodo": "2027-B1",
+      "accion": "decl_pago",
+      "fechas": {
+       "todos": "2027-04-09"
+      }
+     },
+     {
+      "periodo": "2027-B2",
+      "accion": "decl_pago",
+      "fechas": {
+       "todos": "2027-06-11"
+      }
+     },
+     {
+      "periodo": "2027-B3",
+      "accion": "decl_pago",
+      "fechas": {
+       "todos": "2027-08-20"
+      }
+     },
+     {
+      "periodo": "2027-B4",
+      "accion": "decl_pago",
+      "fechas": {
+       "todos": "2027-10-08"
+      }
+     },
+     {
+      "periodo": "2027-B5",
+      "accion": "decl_pago",
+      "fechas": {
+       "todos": "2027-12-10"
+      }
+     },
+     {
+      "periodo": "2027-B6",
+      "accion": "decl_pago",
+      "fechas": {
+       "todos": "2028-02-11"
+      }
+     }
+    ],
+    "anual": [
+     {
+      "periodo": "AG2027",
+      "accion": "decl_pago",
+      "fechas": {
+       "todos": "2028-02-25"
+      }
+     }
+    ],
+    "preferencial": [
+     {
+      "periodo": "AG2027",
+      "accion": "decl_pago",
+      "fechas": {
+       "todos": "2028-02-25"
+      }
+     }
+    ]
+   },
+   "retencion": [
+    {
+     "periodo": "2027-B1",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2027-03-19"
+     }
+    },
+    {
+     "periodo": "2027-B2",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2027-05-21"
+     }
+    },
+    {
+     "periodo": "2027-B3",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2027-07-16"
+     }
+    },
+    {
+     "periodo": "2027-B4",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2027-09-17"
+     }
+    },
+    {
+     "periodo": "2027-B5",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2027-11-19"
+     }
+    },
+    {
+     "periodo": "2027-B6",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2028-01-14"
+     }
+    }
+   ]
+  },
+  "medellin": {
+   "acto": "Resolución 202650009035 del 14 de diciembre de 2026",
+   "url": "https://www.medellin.gov.co/es/wp-content/uploads/2026/12/Calendario-Tributario-2027.pdf",
+   "regimenes": {
+    "ordinario": [
+     {
+      "periodo": "AG2026",
+      "accion": "decl",
+      "fechas": {
+       "0": "2027-04-15",
+       "9": "2027-04-16",
+       "8": "2027-04-19",
+       "7": "2027-04-20",
+       "6": "2027-04-21",
+       "5": "2027-04-22",
+       "4": "2027-04-23",
+       "3": "2027-04-26",
+       "2": "2027-04-27",
+       "1": "2027-04-28"
+      }
+     }
+    ],
+    "simplificado": [
+     {
+      "periodo": "2027-P1",
+      "accion": "cobro",
+      "fechas": {
+       "todos": "2027-02-24"
+      }
+     },
+     {
+      "periodo": "2027-P2",
+      "accion": "cobro",
+      "fechas": {
+       "todos": "2027-04-28"
+      }
+     },
+     {
+      "periodo": "2027-P3",
+      "accion": "cobro",
+      "fechas": {
+       "todos": "2027-06-28"
+      }
+     },
+     {
+      "periodo": "2027-P4",
+      "accion": "cobro",
+      "fechas": {
+       "todos": "2027-08-27"
+      }
+     },
+     {
+      "periodo": "2027-P5",
+      "accion": "cobro",
+      "fechas": {
+       "todos": "2027-10-27"
+      }
+     },
+     {
+      "periodo": "2027-P6",
+      "accion": "cobro",
+      "fechas": {
+       "todos": "2027-12-28"
+      }
+     }
+    ]
+   },
+   "retencion": [
+    {
+     "periodo": "2027-B1",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2027-03-18"
+     }
+    },
+    {
+     "periodo": "2027-B2",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2027-05-20"
+     }
+    },
+    {
+     "periodo": "2027-B3",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2027-07-22"
+     }
+    },
+    {
+     "periodo": "2027-B4",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2027-09-23"
+     }
+    },
+    {
+     "periodo": "2027-B5",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2027-11-24"
+     }
+    },
+    {
+     "periodo": "2027-B6",
+     "accion": "decl_pago",
+     "fechas": {
+      "todos": "2028-01-25"
+     }
+    }
+   ]
+  },
+  "bucaramanga": {
+   "acto": "Resolución 4-R-SdHM-202611-00008659 del 27 de noviembre de 2026",
+   "url": "https://www.bucaramanga.gov.co/wp-content/uploads/2026/12/RESOLUCION-4-R-SdHM-202611-00008659-CALENDARIO-TRIBUTARIO-2027.pdf",
+   "regimenes": {
+    "comun": [
+     {
+      "periodo": "AG2026",
+      "accion": "decl",
+      "fechas": {
+       "1": "2027-03-01",
+       "2": "2027-03-03",
+       "3": "2027-03-05",
+       "4": "2027-03-08",
+       "5": "2027-03-10",
+       "6": "2027-03-12",
+       "7": "2027-03-15",
+       "8": "2027-03-17",
+       "9": "2027-03-19",
+       "0": "2027-03-19"
+      }
+     },
+     {
+      "periodo": "AG2026",
+      "accion": "pago1",
+      "fechas": {
+       "todos": "2027-03-31"
+      }
+     },
+     {
+      "periodo": "AG2026",
+      "accion": "pago2",
+      "fechas": {
+       "todos": "2027-06-30"
+      }
+     },
+     {
+      "periodo": "AG2026",
+      "accion": "pago3",
+      "fechas": {
+       "todos": "2027-09-30"
+      }
+     }
+    ],
+    "preferencial": [
+     {
+      "periodo": "V2027",
+      "accion": "pago1",
+      "fechas": {
+       "todos": "2027-02-26"
+      }
+     },
+     {
+      "periodo": "V2027",
+      "accion": "pago2",
+      "fechas": {
+       "todos": "2027-06-30"
+      }
+     }
+    ]
+   },
+   "retencion": [
+    {
+     "periodo": "2027-01",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-02-15",
+      "4-6": "2027-02-17",
+      "7-0": "2027-02-19"
+     }
+    },
+    {
+     "periodo": "2027-02",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-03-15",
+      "4-6": "2027-03-17",
+      "7-0": "2027-03-19"
+     }
+    },
+    {
+     "periodo": "2027-03",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-04-16",
+      "4-6": "2027-04-19",
+      "7-0": "2027-04-21"
+     }
+    },
+    {
+     "periodo": "2027-04",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-05-17",
+      "4-6": "2027-05-19",
+      "7-0": "2027-05-21"
+     }
+    },
+    {
+     "periodo": "2027-05",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-06-16",
+      "4-6": "2027-06-18",
+      "7-0": "2027-06-21"
+     }
+    },
+    {
+     "periodo": "2027-06",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-07-14",
+      "4-6": "2027-07-16",
+      "7-0": "2027-07-19"
+     }
+    },
+    {
+     "periodo": "2027-07",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-08-13",
+      "4-6": "2027-08-17",
+      "7-0": "2027-08-19"
+     }
+    },
+    {
+     "periodo": "2027-08",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-09-15",
+      "4-6": "2027-09-17",
+      "7-0": "2027-09-20"
+     }
+    },
+    {
+     "periodo": "2027-09",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-10-15",
+      "4-6": "2027-10-19",
+      "7-0": "2027-10-21"
+     }
+    },
+    {
+     "periodo": "2027-10",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-11-17",
+      "4-6": "2027-11-19",
+      "7-0": "2027-11-22"
+     }
+    },
+    {
+     "periodo": "2027-11",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2027-12-14",
+      "4-6": "2027-12-16",
+      "7-0": "2027-12-20"
+     }
+    },
+    {
+     "periodo": "2027-12",
+     "accion": "decl_pago",
+     "fechas": {
+      "1-3": "2028-01-17",
+      "4-6": "2028-01-19",
+      "7-0": "2028-01-21"
+     }
+    }
+   ]
+  }
+ }
+}

@@ -32,7 +32,7 @@ export default defineText({
     return [
       { q: 'Which UVT value sets the income bands for Cali ICA?', a: `The 2025 UVT, ${h.cop(h.P.uvt['2025'])} under DIAN Resolution 000193 of 2024, as stated in the first paragraph of article 2 of Resolution 0607 of 2025. Only net income earned in Cali during 2025 counts, not income from the whole country: divide it by that UVT and compare the result with the two thresholds.` },
       { q: 'Where can I read Cali Resolution 0785 of 2026?', a: `It has not been posted on the Treasury's website. The change to the fourth period is known from the city's official bulletin of August 27, 2026 and from the official calendar updated in September, both showing October 5 to 9. This page takes the dates from those two official publications; if anything differs, the ${c.autoridad.en} has the final word.` },
-      { q: 'When is the last 2026 period due in Cali?', a: `The sixth period, November and December 2026, falls due from ${h.date(p6['1-2'])} for NITs ending in 1 and 2 to ${h.date(p6['9-0'])} for those ending in 9 and 0. It applies to large taxpayers and to ICA withholding agents. The 2027 calendar has not been issued yet.` },
+      { q: 'When is the last 2026 period due in Cali?', a: `The sixth period, November and December 2026, falls due from ${h.date(p6['1-2'])} for NITs ending in 1 and 2 to ${h.date(p6['9-0'])} for those ending in 9 and 0. It applies to large taxpayers and to ICA withholding agents. As of December 30, 2026, the Cali Treasury page does not show the 2027 calendar yet.` },
     ];
   },
   body: (h) => {

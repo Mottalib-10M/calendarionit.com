@@ -23,7 +23,7 @@ export default defineText({
   intro: 'Bucaramanga files in March and lets the annual tax be paid in three instalments.',
   resume: (h) => {
     const { ret, inst, pref, wh } = data(h);
-    return `In Bucaramanga, Resolution 4-R--202512-00030019 of 2025 set the 2026 calendar for the industry and commerce tax (ICA), together with the signs-and-boards tax and the fire surcharge. Ordinary-regime taxpayers filed the return for the 2025 tax year between ${h.date(ret['1'])} (last digit 1) and ${h.date(ret['0'])} (digit 0). They can then pay in three instalments: ${h.date(inst[0])}, ${h.date(inst[1])} and ${h.date(inst[2])}. The preferential regime files no return and pays a fixed amount, either at once or in two parts, on ${h.date(pref[0])} and ${h.date(pref[1])}. ICA withholding and self-withholding are filed monthly, with three deadlines by last digit: 1 to 3, 4 to 6 and 7 to 0. Only one date moved during the year: Resolution 4-R-SdHM-202604-00003143 of 2026 shifted the March period for NITs ending in 7, 8, 9 and 0 to ${h.date(wh[2].fechas['7-0'])} because of a local civic day. There is no early-payment discount on ICA, and the 2027 calendar has not been published.`;
+    return `In Bucaramanga, Resolution 4-R--202512-00030019 of 2025 set the 2026 calendar for the industry and commerce tax (ICA), together with the signs-and-boards tax and the fire surcharge. Ordinary-regime taxpayers filed the return for the 2025 tax year between ${h.date(ret['1'])} (last digit 1) and ${h.date(ret['0'])} (digit 0). They can then pay in three instalments: ${h.date(inst[0])}, ${h.date(inst[1])} and ${h.date(inst[2])}. The preferential regime files no return and pays a fixed amount, either at once or in two parts, on ${h.date(pref[0])} and ${h.date(pref[1])}. ICA withholding and self-withholding are filed monthly, with three deadlines by last digit: 1 to 3, 4 to 6 and 7 to 0. Only one date moved during the year: Resolution 4-R-SdHM-202604-00003143 of 2026 shifted the March period for NITs ending in 7, 8, 9 and 0 to ${h.date(wh[2].fechas['7-0'])} because of a local civic day. There is no early-payment discount on ICA. The 2027 calendar is already set by Resolution 4-R-SdHM-202611-00008659 of 2026: returns from ${h.date(h.M.ICA_2027.bucaramanga!.regimenes.comun[0].fechas['1'])} to ${h.date(h.M.ICA_2027.bucaramanga!.regimenes.comun[0].fechas['0'])}.`;
   },
   faqs: (h) => {
     const { inst, wh } = data(h);
@@ -36,14 +36,17 @@ export default defineText({
   body: (h) => {
     const { ret, wh } = data(h);
     const rows = wh.map((f) => [month(h, `${f.periodo}-01`), month(h, f.fechas['1-3']), ...GROUPS.map((g) => String(Number(f.fechas[g].slice(8))))]);
+    const c27 = h.M.ICA_2027.bucaramanga!, [r27, ...q27] = c27.regimenes.comun, p27 = c27.regimenes.preferencial;
     return `
 <h2>Using the calculator</h2>
-<p>The city is set to Bucaramanga. Enter the last digit of your NIT or ID number, pick ordinary or preferential regime, and turn on ReteICA if you withhold: you get the instalments, the return and the twelve monthly withholding dates.</p>
+<p>The city is set to Bucaramanga. Enter the last digit of your NIT or ID number, pick ordinary or preferential regime, and turn on ReteICA if you withhold: you get the instalments, the return and the monthly withholding dates for 2026 and 2027.</p>
 <h2>Annual ICA return and instalments in Bucaramanga</h2>
 ${h.table(['Last digit', ...DIG], [['Day in March', ...DIG.map((d) => String(Number(ret[d].slice(8))))]], 'Return for the 2025 tax year, March 2026', ['l', ...DIG.map(() => 'r' as const)])}
-<p>Unlike Medellín or Barranquilla, the order runs from 1 to 0, over just over three weeks.</p>
 <h2>Monthly ICA withholding in 2026</h2>
 ${h.table(['Period', 'Due in', 'Digits 1 to 3', 'Digits 4 to 6', 'Digits 7 to 0'], rows, 'Day of the month. The December period falls due in January 2027', ['l', 'l', 'r', 'r', 'r'])}
-<p>The March row already shows the change for digits 7 to 0. The site also covers ${h.a('ica-barranquilla', 'Barranquilla ICA')} and ${h.a('ica-bogota', 'Bogotá ICA')}; ${h.a('renta-pj', 'company income tax')} follows the national DIAN calendar.</p>`;
+<h2>Bucaramanga ICA 2027: return and instalments</h2>
+${h.table(['Last digit', ...DIG], [['Day in March 2027', ...DIG.map((d) => String(Number(r27.fechas[d].slice(8))))]], 'Return for the 2026 tax year', ['l', ...DIG.map(() => 'r' as const)])}
+<p>The <a href="${c27.url}" target="_blank" rel="nofollow noopener noreferrer">resolution of November 27, 2026</a> keeps three instalments: ${h.date(q27[0].fechas.todos)}, ${h.date(q27[1].fechas.todos)} and ${h.date(q27[2].fechas.todos)}. The calculator lists every 2027 withholding date. The preferential regime pays on ${h.date(p27[0].fechas.todos)} and ${h.date(p27[1].fechas.todos)}.</p>
+<p>In the 2026 table, the March row already shows the change for digits 7 to 0. The site also covers ${h.a('ica-barranquilla', 'Barranquilla ICA')} and ${h.a('ica-bogota', 'Bogotá ICA')}; ${h.a('renta-pj', 'company income tax')} follows the national DIAN calendar.</p>`;
   },
 });

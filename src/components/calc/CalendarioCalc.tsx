@@ -7,7 +7,7 @@ import { useEffect, useMemo, useState } from 'react';
 import SelectField from '../ui/SelectField';
 import { T, Frame, Botones, type L } from './kit';
 import { readParams, updateURL, lienPartage } from '../../lib/url-state';
-import { vencimientos, proximo, nitBase, ics, CIUDADES, type Tipo, type Opciones } from '../../lib/engine/calendario';
+import { vencimientos, proximo, nitBase, ics, CIUDADES, ICA_2027, type Tipo, type Opciones } from '../../lib/engine/calendario';
 import { titulo, fechaLarga, obligacion, accion, periodo } from '../../lib/etiquetas';
 import { ciudadNombre, ciudad as ciudadDe } from '../../lib/engine/ica';
 
@@ -118,7 +118,7 @@ export default function CalendarioCalc({ lang: l, methodHref, tipo = 'pn', iva =
         <p className="mt-1 text-navy-800">{tit(prox)}</p>
         <p className="mt-1 text-sm text-navy-600">{dias === 0 ? T(l, 'Vence hoy.', 'Due today.') : dias === 1 ? T(l, 'Falta 1 día.', '1 day to go.') : T(l, `Faltan ${dias} días.`, `${dias} days to go.`)}</p>
       </>)}
-      {base && !prox && <p className="text-navy-800">{T(l, 'Las fechas publicadas para este NIT ya pasaron. El calendario 2027 está por publicarse.', 'All published dates for this NIT have passed. The 2027 calendar is yet to be published.')}</p>}
+      {base && !prox && <p className="text-navy-800">{T(l, 'Las fechas publicadas para este NIT ya pasaron. El calendario 2027 de la DIAN está por publicarse.', 'All published dates for this NIT have passed. The 2027 DIAN calendar is yet to be published.')}</p>}
       {base && (<table className="mt-4 w-full text-sm"><tbody className="divide-y divide-navy-200">
         {lista.slice(Math.max(i, 0) + 1, Math.max(i, 0) + 5).map((x, k) => <tr key={k}><td className="py-1.5 pr-3 text-navy-700">{obligacion(x.obligacion, l)}{x.ciudad ? ` ${nombreCiudad(x.ciudad)}` : ''}</td><td className="tabular-nums py-1.5 text-right text-navy-900">{fechaLarga(x.fecha, l).replace(/,? de \d{4}$|, \d{4}$/, '')}</td></tr>)}
       </tbody></table>)}
@@ -126,7 +126,7 @@ export default function CalendarioCalc({ lang: l, methodHref, tipo = 'pn', iva =
         <button type="button" onClick={descargar} disabled={!lista.length} className="rounded-lg bg-accent-700 px-3 py-2 font-medium text-white hover:bg-accent-800 disabled:opacity-50">{T(l, 'Agregar a mi calendario (.ics)', 'Add to my calendar (.ics)')}</button>
         <button type="button" onClick={() => navigator.clipboard?.writeText(lienPartage())} className="rounded-lg border border-navy-300 bg-white px-3 py-2 font-medium text-navy-800 hover:bg-navy-50">{T(l, 'Enlace para compartir', 'Share link')}</button>
       </div>
-      {methodHref && <p className="mt-3 text-xs text-navy-600">{T(l, 'Fechas del calendario DIAN 2026 (Decreto 2229 de 2023)', 'Dates from the DIAN 2026 calendar (Decree 2229 of 2023)')}{cd ? T(l, ` y de la ${cd.acto}`, ` and ${cd.nombre.en}: ${cd.acto}`) : ''}. <a href={methodHref} className="underline">{T(l, 'Método y fuentes', 'Method and sources')}</a></p>}
+      {methodHref && <p className="mt-3 text-xs text-navy-600">{T(l, 'Fechas del calendario DIAN 2026 (Decreto 2229 de 2023)', 'Dates from the DIAN 2026 calendar (Decree 2229 of 2023)')}{cd ? T(l, ` y de la ${cd.acto}`, ` and ${cd.nombre.en}: ${cd.acto}`) : ''}{cd && ICA_2027[cd.id] ? T(l, `; ICA 2027: ${ICA_2027[cd.id]!.acto}`, `; 2027 ICA: ${ICA_2027[cd.id]!.acto}`) : ''}. <a href={methodHref} className="underline">{T(l, 'Método y fuentes', 'Method and sources')}</a></p>}
     </div>
   );
 
