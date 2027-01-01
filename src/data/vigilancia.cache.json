@@ -1,10 +1,12 @@
 {
- "revisado": "2026-12-31",
+ "revisado": "2027-01-01",
  "fuentes": {
   "dian_calendario_2027": {
    "url": "https://www.dian.gov.co/Calendarios/Calendario_Tributario_2027.pdf",
-   "estado": 404,
-   "desde": "2026-12-05"
+   "estado": 200,
+   "huella": "57321b8b330320b6",
+   "bytes": 1390413,
+   "desde": "2027-01-01"
   },
   "dian_calendario_2026": {
    "url": "https://www.dian.gov.co/Calendarios/Calendario_Tributario_2026.pdf",
@@ -20,8 +22,10 @@
   },
   "ica_bogota": {
    "url": "https://back.haciendabogota.gov.co/sites/default/files/basic/07282026-Calendario-2026-V1-4.pdf",
-   "estado": 403,
-   "desde": "2026-12-31"
+   "estado": 200,
+   "huella": "68a7de1dc76de762",
+   "bytes": 1898467,
+   "desde": "2027-01-01"
   },
   "ica_medellin": {
    "url": "https://www.medellin.gov.co/es/wp-content/uploads/2025/12/RESOLUCION-202550100057-DE-2025-CALENDARIO-TRIBUTARIO-2026.pdf",
@@ -32,8 +36,10 @@
   },
   "ica_cali": {
    "url": "https://www.cali.gov.co/hacienda/publicaciones/50130/calendario-tributario/",
-   "estado": 403,
-   "desde": "2026-12-31"
+   "estado": 200,
+   "huella": "081de81cbb30c2aa",
+   "bytes": 256886,
+   "desde": "2027-01-01"
   },
   "ica_barranquilla": {
    "url": "https://barranquilla.gov.co/hacienda/calendario-tributario",
